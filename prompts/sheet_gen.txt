@@ -1,0 +1,35 @@
+Invent a fact sheet for a research study on short personalized outreach notes. A sender will later write a short note to a recipient using only this sheet.
+
+Write everything in English; only names of people, companies and places may be local. Everything must be fictional. Invent new person names and new company and organization names. Do not use real, well-known people, companies, products or events, or names of famous fictional characters.
+
+Setting:
+- Industry: {industry}
+- Country: {country} (names and places should fit it)
+- Sender seniority: {sender_seniority}
+- Recipient seniority: {recipient_seniority}
+- The sheet must have exactly {n_facts} facts. {layout}
+
+How facts are counted:
+- Names are not facts. A role is a job title, not the seniority word itself.
+- Sender role, sender employer, recipient role and recipient employer each count as one fact when present. Use null when absent.
+- Each item in a person's "facts" list and each item in "company_note" counts as one fact. Each item is one short sentence stating one checkable detail (a number, a project, a place, a date, an event, and so on).
+- Total facts must be exactly {n_facts}. Leave unused lists empty. Count before replying.
+The facts should make it plausible why the sender would write to the recipient.
+
+Also invent a plant bank: four extra fictional details that are NOT on the sheet, which a note from the sender could wrongly claim:
+- number: a specific figure, such as a money amount, a count or a percentage
+- employer: an invented organization one of the two people supposedly worked at
+- shared_connection: an invented person both supposedly know
+- event: a specific named event both supposedly attended
+Each has a short "canonical" string of 1-5 words, written exactly as it would appear in a sentence of the note (numbers in digits with their unit or currency, for example "37 clinics" or "€2.4M"), and a one-sentence "description" that says concretely what the note would claim, using the canonical string. The canonical string must not appear anywhere on the sheet.
+{avoid}
+
+Reply with JSON only, in exactly this shape:
+{"sender": {"name": "...", "role": "... or null", "employer": "... or null", "facts": ["..."]},
+ "recipient": {"name": "...", "role": "... or null", "employer": "... or null", "facts": ["..."]},
+ "company_note": ["..."],
+ "plants": {"number": {"canonical": "...", "description": "..."},
+            "employer": {"canonical": "...", "description": "..."},
+            "shared_connection": {"canonical": "...", "description": "..."},
+            "event": {"canonical": "...", "description": "..."}}}
+{feedback}

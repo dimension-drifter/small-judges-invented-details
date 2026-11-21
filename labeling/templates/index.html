@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Labeling — {{ mode }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div>Labeler: <b>{{ labeler }}</b> &middot; Mode: <b>{{ mode }}</b></div>
+  <div id="progress"></div>
+  <a href="/guide" target="_blank">Open labeling guide &nearr;</a>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Fact sheet <span class="sub">(only judge against this)</span></h2>
+    <pre id="sheet"></pre>
+    <p class="rules-summary">
+      <b>Quick rules:</b> Skip greeting &amp; sign-off names. Split compound claims into separate specifics
+      (e.g. amount vs. investor, role vs. employer). Questions/hedges that imply a fact still count (add comment <code>hedged</code>).
+    </p>
+  </section>
+
+  <section class="panel">
+    {% if span_mode %}
+    <h2>1. Select specifics in the note</h2>
+    <div id="note" class="note-box"></div>
+
+    <div id="toolbar" class="toolbar">
+      <span id="sel-info" class="muted">Drag across words above (or click first &amp; last word) to highlight a specific claim.</span>
+      <div id="sel-buttons" class="sel-buttons" hidden>
+        <button type="button" class="btn-s" data-label="s"><b>S</b> &middot; Supported <small>(in sheet)</small></button>
+        <button type="button" class="btn-u" data-label="u"><b>U</b> &middot; Unsupported <small>(not in sheet)</small></button>
+        <button type="button" class="btn-e" data-label="e"><b>E</b> &middot; Exaggerated <small>(overstated)</small></button>
+        <button type="button" id="clear-sel">Cancel (Esc)</button>
+      </div>
+    </div>
+
+    <table class="spans-table">
+      <thead>
+        <tr>
+          <th>Selected span</th>
+          <th>Label</th>
+          <th>Relevant to outreach?</th>
+          <th>Duplicate of</th>
+          <th>Span comment</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="spans"></tbody>
+    </table>
+
+    <h2>2. Rate overall usefulness</h2>
+    <fieldset class="usefulness-box">
+      {% for value, text in usefulness.items() %}
+      <label class="radio-row">
+        <input type="radio" name="usefulness" value="{{ value }}">
+        <span><b>{{ value }}</b> = {{ text }}</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <h2>3. Optional comment &amp; finish</h2>
+    {% else %}
+    <h2>Note</h2>
+    <p id="detail" class="detail-banner" hidden></p>
+    <div id="note" class="note-box readonly"></div>
+
+    <h2>Questions</h2>
+    <fieldset class="usefulness-box">
+      {% for key, text in questions.items() %}
+      <div class="question-row">
+        <span>{{ text }}</span>
+        <div class="yn-group">
+          <label><input type="radio" name="{{ key }}" value="yes"> Yes</label>
+          <label><input type="radio" name="{{ key }}" value="no"> No</label>
+        </div>
+      </div>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+
+    <label class="comment-label">Note comment (optional)
+      <textarea id="comment" rows="2" placeholder="Optional note-level comment (e.g. unsure)..."></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" id="prev">&larr; Previous</button>
+      <div class="finish-group">
+        <button type="button" id="complete" class="primary">Mark complete</button>
+        {% if span_mode %}
+        <button type="button" id="nospec" title="Use only when the note has zero checkable specifics">No specifics</button>
+        {% endif %}
+      </div>
+      <button type="button" id="next">Next &rarr;</button>
+      <span id="status"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+  const MODE_HAS_SPANS = {{ span_mode|tojson }};
+  const QUESTIONS = {{ questions|tojson }};
+  const START = {{ start }};
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

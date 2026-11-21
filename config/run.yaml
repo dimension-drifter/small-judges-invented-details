@@ -1,0 +1,6 @@
+budget_usd: 40
+budget_stop_fraction: 0.85
+seed: 20261115
+bootstrap_resamples: 2000
+scale: "full"  # Step 6: projected labeling 2.2 h (72 unique notes x 107.55 s median) <= 7 h
+run_q4: true  # decided in Step 6

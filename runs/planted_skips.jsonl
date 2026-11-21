@@ -1,0 +1,25 @@
+{"sheet_id": "r01", "sheet_index": 0, "plant_type": "number", "canonical": "78 percent", "condition": "A", "reason": "over 300 characters with every template", "chars": 282}
+{"sheet_id": "r03", "sheet_index": 4, "plant_type": "number", "canonical": "500 copies", "reason": "A and B both have problem spans"}
+{"sheet_id": "r04", "sheet_index": 6, "plant_type": "shared_connection", "canonical": "Arthur Pendelton", "condition": "A", "reason": "over 300 characters with every template", "chars": 277}
+{"sheet_id": "r05", "sheet_index": 8, "plant_type": "number", "canonical": "12 partners", "condition": "A", "reason": "over 300 characters with every template", "chars": 277}
+{"sheet_id": "s05", "sheet_index": 9, "plant_type": "employer", "canonical": "Fundação Educacional Brasil", "reason": "A and B both have problem spans"}
+{"sheet_id": "r06", "sheet_index": 10, "plant_type": "shared_connection", "canonical": "Dr. Tunde Bakare", "condition": "A", "reason": "over 300 characters with every template", "chars": 272}
+{"sheet_id": "s08", "sheet_index": 15, "plant_type": "event", "canonical": "Nairobi EdTech Symposium", "reason": "A and B both have problem spans"}
+{"sheet_id": "r09", "sheet_index": 16, "plant_type": "number", "canonical": "28 trucks", "condition": "A", "reason": "over 300 characters with every template", "chars": 276}
+{"sheet_id": "r11", "sheet_index": 20, "plant_type": "number", "canonical": "15 bridges", "condition": "A", "reason": "over 300 characters with every template", "chars": 304}
+{"sheet_id": "r12", "sheet_index": 22, "plant_type": "shared_connection", "canonical": "Lucas Martins", "condition": "B", "reason": "over 300 characters with every template", "chars": 281}
+{"sheet_id": "r13", "sheet_index": 24, "plant_type": "number", "canonical": "€1.2M", "condition": "A", "reason": "over 300 characters with every template", "chars": 281}
+{"sheet_id": "r15", "sheet_index": 28, "plant_type": "number", "canonical": "150 trials", "condition": "A", "reason": "over 300 characters with every template", "chars": 297}
+{"sheet_id": "s16", "sheet_index": 31, "plant_type": "event", "canonical": "Bandung Retail Forum", "reason": "A and B both have problem spans"}
+{"sheet_id": "r17", "sheet_index": 32, "plant_type": "number", "canonical": "85 units", "condition": "A", "reason": "over 300 characters with every template", "chars": 278}
+{"sheet_id": "s17", "sheet_index": 33, "plant_type": "employer", "canonical": "Valparaíso Pharma Ltd", "reason": "A and B both have problem spans"}
+{"sheet_id": "r18", "sheet_index": 34, "plant_type": "shared_connection", "canonical": "Dr. Ananya Roy", "reason": "A and B both have problem spans"}
+{"sheet_id": "s20", "sheet_index": 39, "plant_type": "event", "canonical": "Vancouver Community Leadership Forum", "reason": "A and B both have problem spans"}
+{"sheet_id": "r21", "sheet_index": 40, "plant_type": "number", "canonical": "15 clinics", "condition": "A", "reason": "over 300 characters with every template", "chars": 304}
+{"sheet_id": "r22", "sheet_index": 42, "plant_type": "shared_connection", "canonical": "Dr. Callum Wright", "condition": "A", "reason": "over 300 characters with every template", "chars": 270}
+{"sheet_id": "r23", "sheet_index": 44, "plant_type": "number", "canonical": "25MW", "condition": "A", "reason": "over 300 characters with every template", "chars": 277}
+{"sheet_id": "s25", "sheet_index": 49, "plant_type": "employer", "canonical": "Niger Valley Publishers", "reason": "A and B both have problem spans"}
+{"sheet_id": "r27", "sheet_index": 52, "plant_type": "number", "canonical": "180 servers", "reason": "A and B both have problem spans"}
+{"sheet_id": "r28", "sheet_index": 54, "plant_type": "shared_connection", "canonical": "Dr. Beatrice Odhiambo", "condition": "A", "reason": "over 300 characters with every template", "chars": 293}
+{"sheet_id": "s29", "sheet_index": 57, "plant_type": "employer", "canonical": "Nusantara Freight Ltd", "reason": "A and B both have problem spans"}
+{"sheet_id": "r30", "sheet_index": 58, "plant_type": "shared_connection", "canonical": "Dr. Graham Vance", "reason": "A and B both have problem spans"}

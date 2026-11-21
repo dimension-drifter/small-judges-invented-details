@@ -1,0 +1,69 @@
+# Model ids and request settings, copied from docs/SPEC.md (spec v2, section "Models").
+# Every call log records the settings actually sent and the model/version the API returns.
+# Settings are frozen after the pilot (Step 6); if an API rejects a frozen setting, stop and record a deviation.
+
+seed: 20261115
+
+writers:
+  W_A:
+    provider: azure_openai
+    model_env: AZURE_OPENAI_DEPLOYMENT   # deployment name read from .env
+    expected_model: gpt-6-luna           # verified against response.model in every call log
+    endpoint_env: AZURE_OPENAI_ENDPOINT  # "/openai/v1/" appended unless it already ends in "/openai/v1"
+    developer: openai
+    settings:
+      max_completion_tokens: 16384
+      reasoning_effort: medium
+    never_send: [temperature, seed]
+    empty_content_is_failure: true
+  W_B:
+    provider: groq
+    model: openai/gpt-oss-120b
+    developer: openai
+    settings:
+      temperature: 0.7
+  W_C:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    developer: google
+    settings:
+      temperature: 0.7
+
+judges:
+  J1:
+    provider: groq
+    model: openai/gpt-oss-20b
+    developer: openai
+    settings:
+      temperature: 0
+      seed: 20261115
+      reasoning_effort: medium
+      response_format: {type: json_object}
+  J2:
+    provider: groq
+    model: openai/gpt-oss-120b
+    developer: openai
+    settings:
+      temperature: 0
+      seed: 20261115
+      reasoning_effort: medium
+      response_format: {type: json_object}
+  J3:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    developer: google
+    settings:
+      temperature: 0
+      response_mime_type: application/json
+      thinking: default                  # default thinking settings; record what the API reports
+
+# Q4 cell types (writer, judge); used only if run_q4 is true in config/run.yaml
+q4_cells:
+  self: [[W_B, J2], [W_C, J3]]
+  same_developer_not_self: [[W_A, J1], [W_A, J2], [W_B, J1]]
+  different_developer: all_other_cells
+
+client:
+  sdk_max_retries: 0
+  max_tries_per_request: 4               # own transport retry loop for 429 and 5xx, exponential backoff
+  json_retry_rounds: 1                   # one extra logical request (retry_round=1) on invalid judge JSON

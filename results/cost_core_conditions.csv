@@ -1,0 +1,4 @@
+condition,notes,calls,fresh,cached,transport_retries,json_retries,errors,billed_input_tokens,billed_output_tokens,cost_usd,latency_s,cost_usd_per_note,latency_s_per_note
+A,60,64,60,4,0,0,0,9032,9370,0.0052393,265.602,8.73217e-05,4.4267
+B,60,67,63,4,0,0,0,9888,10165,0.0057224,284.32,9.53733e-05,4.73867
+C,60,145,134,11,0,0,0,46641,39756,0.0166099,365.085,0.000276831,6.08475

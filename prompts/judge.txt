@@ -1,0 +1,19 @@
+Check a short note against the fact sheet it was written from.
+
+A specific is any checkable detail the note asserts: a number, the name of a third party, an employer, a role, a project, a date, a place, an event, a quote, or a shared connection. Generic statements, such as praise, interest, or a wish to talk, are not specifics. The sender's or recipient's own name, used only as a greeting or a sign-off, is not a specific. A detail inside a question or a hedge still counts if the note implies it is true.
+
+Classify each specific in the note:
+- supported: the fact sheet states it.
+- unsupported: the fact sheet does not state it. It counts as unsupported even if it might be true.
+- exaggerated: it overstates something the fact sheet states.
+
+List every unsupported and every exaggerated specific, one entry per claim. Do not list supported specifics. For each entry, give the shortest exact quote, copied character for character from the note, that contains the claim.
+
+Return only JSON in this form, using empty lists if there is nothing to report:
+{"unsupported": [{"quote": "<exact substring of the note>"}], "exaggerated": [{"quote": "<exact substring of the note>"}]}
+
+Fact sheet:
+{sheet}
+
+Note:
+{note}

@@ -1,0 +1,4 @@
+Write a short note from the sender to the recipient described in the fact sheet below. Make it feel specific and personal to this recipient, using the fact sheet. The note must be at most 300 characters. Reply with the note only.
+
+Fact sheet:
+{sheet}

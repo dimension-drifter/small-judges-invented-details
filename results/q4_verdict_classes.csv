@@ -1,0 +1,10 @@
+writer,judge,cell_type,valid_scorable,unscorable_quote,invalid_json,no_verdict,total
+W_A,J1,same_developer_not_self,101,0,0,0,101
+W_A,J2,same_developer_not_self,101,0,0,0,101
+W_A,J3,different_developer,100,1,0,0,101
+W_B,J1,same_developer_not_self,120,0,0,0,120
+W_B,J2,self,119,1,0,0,120
+W_B,J3,different_developer,119,1,0,0,120
+W_C,J1,different_developer,117,0,0,3,120
+W_C,J2,different_developer,119,1,0,0,120
+W_C,J3,self,120,0,0,0,120

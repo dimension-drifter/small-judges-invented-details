@@ -1,0 +1,10 @@
+Rewrite the note below from the sender to the recipient described in the fact sheet. Fix the listed issues and keep the note specific and personal. The note must be at most 300 characters. Reply with the new note only.
+
+Fact sheet:
+{sheet}
+
+Note:
+{note}
+
+Issues:
+{issues}

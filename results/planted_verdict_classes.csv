@@ -1,0 +1,7 @@
+judge,version,valid_scorable,unscorable_quote,invalid_json,no_verdict,total
+J1,altered,26,0,0,1,27
+J1,original,27,0,0,0,27
+J2,altered,27,0,0,0,27
+J2,original,27,0,0,0,27
+J3,altered,27,0,0,0,27
+J3,original,26,1,0,0,27

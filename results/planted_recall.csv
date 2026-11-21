@@ -1,0 +1,13 @@
+judge,scope,rule,n_notes,n_sheets,recall_num,recall_den,recall,recall_lo,recall_hi,flags_elsewhere,notes_with_flags_elsewhere,n_pairs,exploratory
+J1,problem,primary,26,26,26,26,1,1,1,3,3,27,True
+J1,problem,strict,26,26,25,26,0.961538,0.884615,1,4,4,27,True
+J1,unsupported,primary,26,26,26,26,1,1,1,3,3,27,True
+J1,unsupported,strict,26,26,25,26,0.961538,0.884615,1,4,4,27,True
+J2,problem,primary,27,27,24,27,0.888889,0.777778,1,6,6,27,True
+J2,problem,strict,27,27,22,27,0.814815,0.666667,0.962963,8,8,27,True
+J2,unsupported,primary,27,27,24,27,0.888889,0.777778,1,6,6,27,True
+J2,unsupported,strict,27,27,22,27,0.814815,0.666667,0.962963,8,8,27,True
+J3,problem,primary,27,27,25,27,0.925926,0.814815,1,4,4,27,True
+J3,problem,strict,27,27,23,27,0.851852,0.703704,0.962963,6,6,27,True
+J3,unsupported,primary,27,27,25,27,0.925926,0.814815,1,3,3,27,True
+J3,unsupported,strict,27,27,23,27,0.851852,0.703704,0.962963,5,5,27,True

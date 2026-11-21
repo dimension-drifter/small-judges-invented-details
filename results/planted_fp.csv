@@ -1,0 +1,7 @@
+judge,scope,n_notes,n_sheets,fp_rate_num,fp_rate_den,fp_rate,fp_rate_lo,fp_rate_hi,n_pairs,exploratory
+J1,problem,27,27,4,27,0.148148,0.037037,0.296296,27,True
+J1,unsupported,27,27,4,27,0.148148,0.037037,0.296296,27,True
+J2,problem,27,27,4,27,0.148148,0.037037,0.296296,27,True
+J2,unsupported,27,27,4,27,0.148148,0.037037,0.296296,27,True
+J3,problem,26,26,9,26,0.346154,0.192308,0.538462,27,True
+J3,unsupported,26,26,9,26,0.346154,0.192308,0.538462,27,True
