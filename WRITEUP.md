@@ -261,6 +261,8 @@ A second labeler is the check this study lacks. The generator was never told to 
 
 A post hoc rescoring of the planted and instructed details counts a judge as locating the detail when any of its quotes contains the canonical string. It addresses the quote-length issue noted above. Details and counts are in [addendum/README.md](addendum/README.md). It does not change any number above.
 
+![Share of judgments pointing to the inserted detail under the published Jaccard rule and under string localization, per judge, for planted and instructed details.](addendum/figures/string_localization.png)
+
 ## Follow-up study
 
 [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on 335 simulated agent actions, first without and then with the written rules. Without the rules, judges accepted up to 38 of 85 substantively wrong actions. With them, four of five judges accepted at most 3, level with the best code verifier. This is consistent with what happened here, where most of the problems the judges missed were overstatements that no written rule defined.

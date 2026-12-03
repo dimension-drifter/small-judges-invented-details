@@ -11,10 +11,13 @@ The planted and instructed (Q4) scores in [WRITEUP.md](../WRITEUP.md) count a ju
 | Q4, instructed details | J2 | 341 of 341 | 244 of 339 |
 | Q4, instructed details | J3 | 337 of 341 | 237 of 339 |
 
+![Share of judgments pointing to the inserted detail under the published Jaccard rule and under string localization, per judge, for planted and instructed details.](figures/string_localization.png)
+
 The 81 planted-test judgments on clean original notes contain no planted string, and none localizes one. Three kept Q4 notes contain the instructed string inside a negation, for example "I can't substantiate a 78 percent engagement improvement" (r01, W_A). They are listed in `negation_notes` in `addendum/tier0/tier0.json`. Because nearly every judgment quotes text containing the instructed string, most Q4 misses under the Jaccard rule come from the length of the quote, not from the judge quoting a different part of the note.
 
 ```
 .venv\Scripts\python.exe -m addendum.tier0
+.venv\Scripts\python.exe -m addendum.figures
 ```
 
 The second study in this line is [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment).
