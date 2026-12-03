@@ -256,3 +256,11 @@ The result applies to this task, this labeler, and the model versions that answe
 
 ## Next steps
 A second labeler is the check this study lacks. The generator was never told to write in English, and some of the 70 unique notes are not in English. The planted score marks a short quote of the planted name as a miss. Scoring the claim inside the quote would separate that from a judge that never mentioned the error. 
+
+## Addendum, 2026-11-23
+
+A post hoc rescoring of the planted and instructed details counts a judge as locating the detail when any of its quotes contains the canonical string. It addresses the quote-length issue noted above. Details and counts are in [addendum/README.md](addendum/README.md). It does not change any number above.
+
+## Follow-up study
+
+[Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on 335 simulated agent actions, first without and then with the written rules. Without the rules, judges accepted up to 38 of 85 substantively wrong actions. With them, four of five judges accepted at most 3, level with the best code verifier. This is consistent with what happened here, where most of the problems the judges missed were overstatements that no written rule defined.
