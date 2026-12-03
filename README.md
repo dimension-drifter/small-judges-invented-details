@@ -2,6 +2,8 @@
 
 Measuring LLM grounding oversight and its informativeness cost.
 
+**Follow-up study:** [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on simulated agent actions, first without and then with the written rules. A dated [addendum](addendum/README.md) rescoring this study's planted and instructed details by string localization is also included.
+
 ## What this is
 
 A small study of one pattern: a model writes a short personal note from a fact sheet, then a check-and-rewrite
