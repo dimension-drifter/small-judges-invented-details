@@ -2,9 +2,15 @@
 
 On December 12, 2026, Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 each judged the 70 unique natural notes and 27 altered planted notes from this study. The clean original for each planted note was already among the 70 natural notes, so its response was reused. The run used 291 batch requests and the original judge prompt. Original human labels and prior judge answers were not sent to Claude.
 
+The figures in the main README and write-up show the original study. The Claude follow-up results appear in the tables below.
+
 Recorded batch usage was $0.495 for these 291 calls, using reported tokens and the recorded batch prices.
 
-The original strict parser remains the primary comparison. Outer-fence removal is a separate sensitivity; single-object extraction was added after inspecting the pilot and is another sensitivity. Coverage across all 97 notes is:
+The original strict parser remains the primary comparison. Outer-fence removal is a separate sensitivity; single-object extraction was added after inspecting the pilot and is another sensitivity.
+
+![Claude span matches for natural and planted notes, separated by model and parser.](span_matches.png)
+
+Coverage across all 97 notes is:
 
 | Model | Strict | Outer fence | Single object |
 | --- | ---: | ---: | ---: |
@@ -39,3 +45,5 @@ python followups/claude_2026_12/reproduce.py
 ```
 
 The command checks data hashes and recomputes the reported counts under all three parsers using the original span matcher. It makes no model calls. The gzip JSONL files contain the exact packets, original references, and raw batch responses. `protocol.json` records the model settings, costs, and source revisions. `expected.json` retains the full prior analysis, including separately labeled parser tiers.
+
+Run `python followups/claude_2026_12/figures.py` to verify the saved counts and redraw the follow-up figure.
