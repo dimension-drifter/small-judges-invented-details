@@ -1,0 +1,2923 @@
+{
+  "judges": {
+    "h": {
+      "extracted": {
+        "natural_A": {
+          "note": {
+            "fn": 9,
+            "fp": 12,
+            "precision": 0.2,
+            "recall": 0.25,
+            "tp": 3
+          },
+          "returned": 60,
+          "scorable": 60,
+          "span": {
+            "primary": {
+              "fn": 13,
+              "fp": 14,
+              "precision": 0.125,
+              "precision_sheet_ci": [
+                0.0,
+                0.2857142857142857
+              ],
+              "recall": 0.13333333333333333,
+              "recall_sheet_ci": [
+                0.0,
+                0.29411764705882354
+              ],
+              "tp": 2
+            },
+            "strict": {
+              "fn": 13,
+              "fp": 14,
+              "precision": 0.125,
+              "precision_sheet_ci": [
+                0.0,
+                0.2857142857142857
+              ],
+              "recall": 0.13333333333333333,
+              "recall_sheet_ci": [
+                0.0,
+                0.29411764705882354
+              ],
+              "tp": 2
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 10,
+            "fp": 14,
+            "precision": 0.17647058823529413,
+            "recall": 0.23076923076923078,
+            "tp": 3
+          },
+          "returned": 70,
+          "scorable": 70,
+          "span": {
+            "primary": {
+              "fn": 15,
+              "fp": 16,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.2631578947368421
+              ],
+              "recall": 0.11764705882352941,
+              "recall_sheet_ci": [
+                0.0,
+                0.25925925925925924
+              ],
+              "tp": 2
+            },
+            "strict": {
+              "fn": 15,
+              "fp": 16,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.2631578947368421
+              ],
+              "recall": 0.11764705882352941,
+              "recall_sheet_ci": [
+                0.0,
+                0.25925925925925924
+              ],
+              "tp": 2
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 26,
+          "canonical_hits_all_returned": 27,
+          "canonical_returned": 27,
+          "clean_false_positive": 7,
+          "clean_scorable": 27,
+          "scorable": 26,
+          "span_hits": 23
+        }
+      },
+      "normalized": {
+        "natural_A": {
+          "note": {
+            "fn": 9,
+            "fp": 12,
+            "precision": 0.2,
+            "recall": 0.25,
+            "tp": 3
+          },
+          "returned": 60,
+          "scorable": 60,
+          "span": {
+            "primary": {
+              "fn": 13,
+              "fp": 14,
+              "precision": 0.125,
+              "precision_sheet_ci": [
+                0.0,
+                0.2857142857142857
+              ],
+              "recall": 0.13333333333333333,
+              "recall_sheet_ci": [
+                0.0,
+                0.29411764705882354
+              ],
+              "tp": 2
+            },
+            "strict": {
+              "fn": 13,
+              "fp": 14,
+              "precision": 0.125,
+              "precision_sheet_ci": [
+                0.0,
+                0.2857142857142857
+              ],
+              "recall": 0.13333333333333333,
+              "recall_sheet_ci": [
+                0.0,
+                0.29411764705882354
+              ],
+              "tp": 2
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 10,
+            "fp": 14,
+            "precision": 0.17647058823529413,
+            "recall": 0.23076923076923078,
+            "tp": 3
+          },
+          "returned": 70,
+          "scorable": 70,
+          "span": {
+            "primary": {
+              "fn": 15,
+              "fp": 16,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.2631578947368421
+              ],
+              "recall": 0.11764705882352941,
+              "recall_sheet_ci": [
+                0.0,
+                0.25925925925925924
+              ],
+              "tp": 2
+            },
+            "strict": {
+              "fn": 15,
+              "fp": 16,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.2631578947368421
+              ],
+              "recall": 0.11764705882352941,
+              "recall_sheet_ci": [
+                0.0,
+                0.25925925925925924
+              ],
+              "tp": 2
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 26,
+          "canonical_hits_all_returned": 27,
+          "canonical_returned": 27,
+          "clean_false_positive": 7,
+          "clean_scorable": 27,
+          "scorable": 26,
+          "span_hits": 23
+        }
+      },
+      "old_judges": {
+        "J1": {
+          "clean": {
+            "claude_false_positives": 7,
+            "matched": 27,
+            "old_false_positives": 4
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 13,
+              "fp": 13,
+              "note_hits": 2,
+              "note_problem": 11,
+              "precision": 0.07142857142857142,
+              "recall": 0.07142857142857142,
+              "tp": 1
+            },
+            "matched": 59,
+            "old": {
+              "fn": 14,
+              "fp": 9,
+              "note_hits": 0,
+              "note_problem": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 15,
+              "fp": 15,
+              "note_hits": 2,
+              "note_problem": 12,
+              "precision": 0.0625,
+              "recall": 0.0625,
+              "tp": 1
+            },
+            "matched": 69,
+            "old": {
+              "fn": 16,
+              "fp": 9,
+              "note_hits": 0,
+              "note_problem": 12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 23,
+            "matched": 25,
+            "old_span_hits": 25
+          }
+        },
+        "J2": {
+          "clean": {
+            "claude_false_positives": 7,
+            "matched": 27,
+            "old_false_positives": 4
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 13,
+              "fp": 13,
+              "note_hits": 2,
+              "note_problem": 11,
+              "precision": 0.07142857142857142,
+              "recall": 0.07142857142857142,
+              "tp": 1
+            },
+            "matched": 59,
+            "old": {
+              "fn": 13,
+              "fp": 15,
+              "note_hits": 2,
+              "note_problem": 11,
+              "precision": 0.0625,
+              "recall": 0.07142857142857142,
+              "tp": 1
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 15,
+              "fp": 15,
+              "note_hits": 2,
+              "note_problem": 12,
+              "precision": 0.0625,
+              "recall": 0.0625,
+              "tp": 1
+            },
+            "matched": 69,
+            "old": {
+              "fn": 15,
+              "fp": 16,
+              "note_hits": 2,
+              "note_problem": 12,
+              "precision": 0.058823529411764705,
+              "recall": 0.0625,
+              "tp": 1
+            }
+          },
+          "planted": {
+            "claude_span_hits": 23,
+            "matched": 26,
+            "old_span_hits": 23
+          }
+        },
+        "J3": {
+          "clean": {
+            "claude_false_positives": 7,
+            "matched": 26,
+            "old_false_positives": 9
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 13,
+              "fp": 11,
+              "note_hits": 2,
+              "note_problem": 11,
+              "precision": 0.08333333333333333,
+              "recall": 0.07142857142857142,
+              "tp": 1
+            },
+            "matched": 54,
+            "old": {
+              "fn": 14,
+              "fp": 22,
+              "note_hits": 5,
+              "note_problem": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 15,
+              "fp": 13,
+              "note_hits": 2,
+              "note_problem": 12,
+              "precision": 0.07142857142857142,
+              "recall": 0.0625,
+              "tp": 1
+            },
+            "matched": 64,
+            "old": {
+              "fn": 16,
+              "fp": 24,
+              "note_hits": 5,
+              "note_problem": 12,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 23,
+            "matched": 26,
+            "old_span_hits": 24
+          }
+        }
+      },
+      "old_judges_by_parser": {
+        "extracted": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 14,
+                "note_hits": 3,
+                "note_problem": 12,
+                "precision": 0.125,
+                "recall": 0.13333333333333333,
+                "tp": 2
+              },
+              "matched": 60,
+              "old": {
+                "fn": 15,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 16,
+                "note_hits": 3,
+                "note_problem": 13,
+                "precision": 0.1111111111111111,
+                "recall": 0.11764705882352941,
+                "tp": 2
+              },
+              "matched": 70,
+              "old": {
+                "fn": 17,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 25,
+              "old_span_hits": 25
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 14,
+                "note_hits": 3,
+                "note_problem": 12,
+                "precision": 0.125,
+                "recall": 0.13333333333333333,
+                "tp": 2
+              },
+              "matched": 60,
+              "old": {
+                "fn": 14,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 16,
+                "note_hits": 3,
+                "note_problem": 13,
+                "precision": 0.1111111111111111,
+                "recall": 0.11764705882352941,
+                "tp": 2
+              },
+              "matched": 70,
+              "old": {
+                "fn": 16,
+                "fp": 16,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.058823529411764705,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 26,
+              "old_span_hits": 23
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 26,
+              "old_false_positives": 9
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 12,
+                "note_hits": 3,
+                "note_problem": 12,
+                "precision": 0.14285714285714285,
+                "recall": 0.13333333333333333,
+                "tp": 2
+              },
+              "matched": 55,
+              "old": {
+                "fn": 15,
+                "fp": 22,
+                "note_hits": 5,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 14,
+                "note_hits": 3,
+                "note_problem": 13,
+                "precision": 0.125,
+                "recall": 0.11764705882352941,
+                "tp": 2
+              },
+              "matched": 65,
+              "old": {
+                "fn": 17,
+                "fp": 24,
+                "note_hits": 5,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 26,
+              "old_span_hits": 24
+            }
+          }
+        },
+        "normalized": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 14,
+                "note_hits": 3,
+                "note_problem": 12,
+                "precision": 0.125,
+                "recall": 0.13333333333333333,
+                "tp": 2
+              },
+              "matched": 60,
+              "old": {
+                "fn": 15,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 16,
+                "note_hits": 3,
+                "note_problem": 13,
+                "precision": 0.1111111111111111,
+                "recall": 0.11764705882352941,
+                "tp": 2
+              },
+              "matched": 70,
+              "old": {
+                "fn": 17,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 25,
+              "old_span_hits": 25
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 14,
+                "note_hits": 3,
+                "note_problem": 12,
+                "precision": 0.125,
+                "recall": 0.13333333333333333,
+                "tp": 2
+              },
+              "matched": 60,
+              "old": {
+                "fn": 14,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 16,
+                "note_hits": 3,
+                "note_problem": 13,
+                "precision": 0.1111111111111111,
+                "recall": 0.11764705882352941,
+                "tp": 2
+              },
+              "matched": 70,
+              "old": {
+                "fn": 16,
+                "fp": 16,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.058823529411764705,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 26,
+              "old_span_hits": 23
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 26,
+              "old_false_positives": 9
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 12,
+                "note_hits": 3,
+                "note_problem": 12,
+                "precision": 0.14285714285714285,
+                "recall": 0.13333333333333333,
+                "tp": 2
+              },
+              "matched": 55,
+              "old": {
+                "fn": 15,
+                "fp": 22,
+                "note_hits": 5,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 14,
+                "note_hits": 3,
+                "note_problem": 13,
+                "precision": 0.125,
+                "recall": 0.11764705882352941,
+                "tp": 2
+              },
+              "matched": 65,
+              "old": {
+                "fn": 17,
+                "fp": 24,
+                "note_hits": 5,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 26,
+              "old_span_hits": 24
+            }
+          }
+        },
+        "strict": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 13,
+                "note_hits": 2,
+                "note_problem": 11,
+                "precision": 0.07142857142857142,
+                "recall": 0.07142857142857142,
+                "tp": 1
+              },
+              "matched": 59,
+              "old": {
+                "fn": 14,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 11,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.0625,
+                "tp": 1
+              },
+              "matched": 69,
+              "old": {
+                "fn": 16,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 25,
+              "old_span_hits": 25
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 13,
+                "note_hits": 2,
+                "note_problem": 11,
+                "precision": 0.07142857142857142,
+                "recall": 0.07142857142857142,
+                "tp": 1
+              },
+              "matched": 59,
+              "old": {
+                "fn": 13,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 11,
+                "precision": 0.0625,
+                "recall": 0.07142857142857142,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.0625,
+                "tp": 1
+              },
+              "matched": 69,
+              "old": {
+                "fn": 15,
+                "fp": 16,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.058823529411764705,
+                "recall": 0.0625,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 26,
+              "old_span_hits": 23
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 7,
+              "matched": 26,
+              "old_false_positives": 9
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 13,
+                "fp": 11,
+                "note_hits": 2,
+                "note_problem": 11,
+                "precision": 0.08333333333333333,
+                "recall": 0.07142857142857142,
+                "tp": 1
+              },
+              "matched": 54,
+              "old": {
+                "fn": 14,
+                "fp": 22,
+                "note_hits": 5,
+                "note_problem": 11,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 15,
+                "fp": 13,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.07142857142857142,
+                "recall": 0.0625,
+                "tp": 1
+              },
+              "matched": 64,
+              "old": {
+                "fn": 16,
+                "fp": 24,
+                "note_hits": 5,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 23,
+              "matched": 26,
+              "old_span_hits": 24
+            }
+          }
+        }
+      },
+      "strict": {
+        "natural_A": {
+          "note": {
+            "fn": 9,
+            "fp": 12,
+            "precision": 0.14285714285714285,
+            "recall": 0.18181818181818182,
+            "tp": 2
+          },
+          "returned": 60,
+          "scorable": 59,
+          "span": {
+            "primary": {
+              "fn": 13,
+              "fp": 13,
+              "precision": 0.07142857142857142,
+              "precision_sheet_ci": [
+                0.0,
+                0.23076923076923078
+              ],
+              "recall": 0.07142857142857142,
+              "recall_sheet_ci": [
+                0.0,
+                0.18181818181818182
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 13,
+              "fp": 13,
+              "precision": 0.07142857142857142,
+              "precision_sheet_ci": [
+                0.0,
+                0.23076923076923078
+              ],
+              "recall": 0.07142857142857142,
+              "recall_sheet_ci": [
+                0.0,
+                0.18181818181818182
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 10,
+            "fp": 14,
+            "precision": 0.125,
+            "recall": 0.16666666666666666,
+            "tp": 2
+          },
+          "returned": 70,
+          "scorable": 69,
+          "span": {
+            "primary": {
+              "fn": 15,
+              "fp": 15,
+              "precision": 0.0625,
+              "precision_sheet_ci": [
+                0.0,
+                0.21428571428571427
+              ],
+              "recall": 0.0625,
+              "recall_sheet_ci": [
+                0.0,
+                0.16666666666666666
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 15,
+              "fp": 15,
+              "precision": 0.0625,
+              "precision_sheet_ci": [
+                0.0,
+                0.21428571428571427
+              ],
+              "recall": 0.0625,
+              "recall_sheet_ci": [
+                0.0,
+                0.16666666666666666
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 26,
+          "canonical_hits_all_returned": 27,
+          "canonical_returned": 27,
+          "clean_false_positive": 7,
+          "clean_scorable": 27,
+          "scorable": 26,
+          "span_hits": 23
+        }
+      }
+    },
+    "o": {
+      "extracted": {
+        "natural_A": {
+          "note": {
+            "fn": 8,
+            "fp": 5,
+            "precision": 0.4444444444444444,
+            "recall": 0.3333333333333333,
+            "tp": 4
+          },
+          "returned": 60,
+          "scorable": 60,
+          "span": {
+            "primary": {
+              "fn": 14,
+              "fp": 8,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.375
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.25
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 14,
+              "fp": 8,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.375
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.25
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 9,
+            "fp": 7,
+            "precision": 0.36363636363636365,
+            "recall": 0.3076923076923077,
+            "tp": 4
+          },
+          "returned": 70,
+          "scorable": 70,
+          "span": {
+            "primary": {
+              "fn": 16,
+              "fp": 10,
+              "precision": 0.09090909090909091,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.058823529411764705,
+              "recall_sheet_ci": [
+                0.0,
+                0.2
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 16,
+              "fp": 10,
+              "precision": 0.09090909090909091,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.058823529411764705,
+              "recall_sheet_ci": [
+                0.0,
+                0.2
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 27,
+          "canonical_hits_all_returned": 27,
+          "canonical_returned": 27,
+          "clean_false_positive": 2,
+          "clean_scorable": 27,
+          "scorable": 27,
+          "span_hits": 25
+        }
+      },
+      "normalized": {
+        "natural_A": {
+          "note": {
+            "fn": 8,
+            "fp": 5,
+            "precision": 0.4444444444444444,
+            "recall": 0.3333333333333333,
+            "tp": 4
+          },
+          "returned": 60,
+          "scorable": 60,
+          "span": {
+            "primary": {
+              "fn": 14,
+              "fp": 8,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.375
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.25
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 14,
+              "fp": 8,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.375
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.25
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 9,
+            "fp": 7,
+            "precision": 0.36363636363636365,
+            "recall": 0.3076923076923077,
+            "tp": 4
+          },
+          "returned": 70,
+          "scorable": 70,
+          "span": {
+            "primary": {
+              "fn": 16,
+              "fp": 10,
+              "precision": 0.09090909090909091,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.058823529411764705,
+              "recall_sheet_ci": [
+                0.0,
+                0.2
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 16,
+              "fp": 10,
+              "precision": 0.09090909090909091,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.058823529411764705,
+              "recall_sheet_ci": [
+                0.0,
+                0.2
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 27,
+          "canonical_hits_all_returned": 27,
+          "canonical_returned": 27,
+          "clean_false_positive": 2,
+          "clean_scorable": 27,
+          "scorable": 27,
+          "span_hits": 25
+        }
+      },
+      "old_judges": {
+        "J1": {
+          "clean": {
+            "claude_false_positives": 1,
+            "matched": 21,
+            "old_false_positives": 3
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 12,
+              "fp": 6,
+              "note_hits": 4,
+              "note_problem": 10,
+              "precision": 0.14285714285714285,
+              "recall": 0.07692307692307693,
+              "tp": 1
+            },
+            "matched": 47,
+            "old": {
+              "fn": 13,
+              "fp": 7,
+              "note_hits": 0,
+              "note_problem": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 14,
+              "fp": 8,
+              "note_hits": 4,
+              "note_problem": 11,
+              "precision": 0.1111111111111111,
+              "recall": 0.06666666666666667,
+              "tp": 1
+            },
+            "matched": 56,
+            "old": {
+              "fn": 15,
+              "fp": 7,
+              "note_hits": 0,
+              "note_problem": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 21,
+            "matched": 22,
+            "old_span_hits": 22
+          }
+        },
+        "J2": {
+          "clean": {
+            "claude_false_positives": 1,
+            "matched": 21,
+            "old_false_positives": 3
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 12,
+              "fp": 6,
+              "note_hits": 4,
+              "note_problem": 10,
+              "precision": 0.14285714285714285,
+              "recall": 0.07692307692307693,
+              "tp": 1
+            },
+            "matched": 47,
+            "old": {
+              "fn": 12,
+              "fp": 13,
+              "note_hits": 2,
+              "note_problem": 10,
+              "precision": 0.07142857142857142,
+              "recall": 0.07692307692307693,
+              "tp": 1
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 14,
+              "fp": 8,
+              "note_hits": 4,
+              "note_problem": 11,
+              "precision": 0.1111111111111111,
+              "recall": 0.06666666666666667,
+              "tp": 1
+            },
+            "matched": 56,
+            "old": {
+              "fn": 14,
+              "fp": 14,
+              "note_hits": 2,
+              "note_problem": 11,
+              "precision": 0.06666666666666667,
+              "recall": 0.06666666666666667,
+              "tp": 1
+            }
+          },
+          "planted": {
+            "claude_span_hits": 21,
+            "matched": 23,
+            "old_span_hits": 20
+          }
+        },
+        "J3": {
+          "clean": {
+            "claude_false_positives": 1,
+            "matched": 20,
+            "old_false_positives": 6
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 12,
+              "fp": 6,
+              "note_hits": 4,
+              "note_problem": 10,
+              "precision": 0.14285714285714285,
+              "recall": 0.07692307692307693,
+              "tp": 1
+            },
+            "matched": 43,
+            "old": {
+              "fn": 13,
+              "fp": 18,
+              "note_hits": 5,
+              "note_problem": 10,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 14,
+              "fp": 8,
+              "note_hits": 4,
+              "note_problem": 11,
+              "precision": 0.1111111111111111,
+              "recall": 0.06666666666666667,
+              "tp": 1
+            },
+            "matched": 52,
+            "old": {
+              "fn": 15,
+              "fp": 20,
+              "note_hits": 5,
+              "note_problem": 11,
+              "precision": 0.0,
+              "recall": 0.0,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 21,
+            "matched": 23,
+            "old_span_hits": 21
+          }
+        }
+      },
+      "old_judges_by_parser": {
+        "extracted": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 2,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 12,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 60,
+              "old": {
+                "fn": 15,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 10,
+                "note_hits": 4,
+                "note_problem": 13,
+                "precision": 0.09090909090909091,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 70,
+              "old": {
+                "fn": 17,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 26,
+              "old_span_hits": 26
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 2,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 12,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 60,
+              "old": {
+                "fn": 14,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 10,
+                "note_hits": 4,
+                "note_problem": 13,
+                "precision": 0.09090909090909091,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 70,
+              "old": {
+                "fn": 16,
+                "fp": 16,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.058823529411764705,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 27,
+              "old_span_hits": 24
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 2,
+              "matched": 26,
+              "old_false_positives": 9
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 12,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 55,
+              "old": {
+                "fn": 15,
+                "fp": 22,
+                "note_hits": 5,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 10,
+                "note_hits": 4,
+                "note_problem": 13,
+                "precision": 0.09090909090909091,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 65,
+              "old": {
+                "fn": 17,
+                "fp": 24,
+                "note_hits": 5,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 27,
+              "old_span_hits": 25
+            }
+          }
+        },
+        "normalized": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 2,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 12,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 60,
+              "old": {
+                "fn": 15,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 10,
+                "note_hits": 4,
+                "note_problem": 13,
+                "precision": 0.09090909090909091,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 70,
+              "old": {
+                "fn": 17,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 26,
+              "old_span_hits": 26
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 2,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 12,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 60,
+              "old": {
+                "fn": 14,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 10,
+                "note_hits": 4,
+                "note_problem": 13,
+                "precision": 0.09090909090909091,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 70,
+              "old": {
+                "fn": 16,
+                "fp": 16,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.058823529411764705,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 27,
+              "old_span_hits": 24
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 2,
+              "matched": 26,
+              "old_false_positives": 9
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 12,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 55,
+              "old": {
+                "fn": 15,
+                "fp": 22,
+                "note_hits": 5,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 10,
+                "note_hits": 4,
+                "note_problem": 13,
+                "precision": 0.09090909090909091,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 65,
+              "old": {
+                "fn": 17,
+                "fp": 24,
+                "note_hits": 5,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 27,
+              "old_span_hits": 25
+            }
+          }
+        },
+        "strict": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 1,
+              "matched": 21,
+              "old_false_positives": 3
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 12,
+                "fp": 6,
+                "note_hits": 4,
+                "note_problem": 10,
+                "precision": 0.14285714285714285,
+                "recall": 0.07692307692307693,
+                "tp": 1
+              },
+              "matched": 47,
+              "old": {
+                "fn": 13,
+                "fp": 7,
+                "note_hits": 0,
+                "note_problem": 10,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 11,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 56,
+              "old": {
+                "fn": 15,
+                "fp": 7,
+                "note_hits": 0,
+                "note_problem": 11,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 21,
+              "matched": 22,
+              "old_span_hits": 22
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 1,
+              "matched": 21,
+              "old_false_positives": 3
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 12,
+                "fp": 6,
+                "note_hits": 4,
+                "note_problem": 10,
+                "precision": 0.14285714285714285,
+                "recall": 0.07692307692307693,
+                "tp": 1
+              },
+              "matched": 47,
+              "old": {
+                "fn": 12,
+                "fp": 13,
+                "note_hits": 2,
+                "note_problem": 10,
+                "precision": 0.07142857142857142,
+                "recall": 0.07692307692307693,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 11,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 56,
+              "old": {
+                "fn": 14,
+                "fp": 14,
+                "note_hits": 2,
+                "note_problem": 11,
+                "precision": 0.06666666666666667,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 21,
+              "matched": 23,
+              "old_span_hits": 20
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 1,
+              "matched": 20,
+              "old_false_positives": 6
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 12,
+                "fp": 6,
+                "note_hits": 4,
+                "note_problem": 10,
+                "precision": 0.14285714285714285,
+                "recall": 0.07692307692307693,
+                "tp": 1
+              },
+              "matched": 43,
+              "old": {
+                "fn": 13,
+                "fp": 18,
+                "note_hits": 5,
+                "note_problem": 10,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 14,
+                "fp": 8,
+                "note_hits": 4,
+                "note_problem": 11,
+                "precision": 0.1111111111111111,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 52,
+              "old": {
+                "fn": 15,
+                "fp": 20,
+                "note_hits": 5,
+                "note_problem": 11,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 21,
+              "matched": 23,
+              "old_span_hits": 21
+            }
+          }
+        }
+      },
+      "strict": {
+        "natural_A": {
+          "note": {
+            "fn": 6,
+            "fp": 3,
+            "precision": 0.5714285714285714,
+            "recall": 0.4,
+            "tp": 4
+          },
+          "returned": 60,
+          "scorable": 47,
+          "span": {
+            "primary": {
+              "fn": 12,
+              "fp": 6,
+              "precision": 0.14285714285714285,
+              "precision_sheet_ci": [
+                0.0,
+                0.5
+              ],
+              "recall": 0.07692307692307693,
+              "recall_sheet_ci": [
+                0.0,
+                0.2727272727272727
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 12,
+              "fp": 6,
+              "precision": 0.14285714285714285,
+              "precision_sheet_ci": [
+                0.0,
+                0.5
+              ],
+              "recall": 0.07692307692307693,
+              "recall_sheet_ci": [
+                0.0,
+                0.2727272727272727
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 7,
+            "fp": 5,
+            "precision": 0.4444444444444444,
+            "recall": 0.36363636363636365,
+            "tp": 4
+          },
+          "returned": 70,
+          "scorable": 56,
+          "span": {
+            "primary": {
+              "fn": 14,
+              "fp": 8,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.4166666666666667
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.25
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 14,
+              "fp": 8,
+              "precision": 0.1111111111111111,
+              "precision_sheet_ci": [
+                0.0,
+                0.4166666666666667
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.25
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 23,
+          "canonical_hits_all_returned": 23,
+          "canonical_returned": 27,
+          "clean_false_positive": 1,
+          "clean_scorable": 21,
+          "scorable": 23,
+          "span_hits": 21
+        }
+      }
+    },
+    "s": {
+      "extracted": {
+        "natural_A": {
+          "note": {
+            "fn": 10,
+            "fp": 4,
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "tp": 2
+          },
+          "returned": 60,
+          "scorable": 60,
+          "span": {
+            "primary": {
+              "fn": 14,
+              "fp": 6,
+              "precision": 0.14285714285714285,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.16666666666666666
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 14,
+              "fp": 6,
+              "precision": 0.14285714285714285,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.06666666666666667,
+              "recall_sheet_ci": [
+                0.0,
+                0.16666666666666666
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 11,
+            "fp": 5,
+            "precision": 0.2857142857142857,
+            "recall": 0.15384615384615385,
+            "tp": 2
+          },
+          "returned": 70,
+          "scorable": 70,
+          "span": {
+            "primary": {
+              "fn": 16,
+              "fp": 7,
+              "precision": 0.125,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.058823529411764705,
+              "recall_sheet_ci": [
+                0.0,
+                0.15789473684210525
+              ],
+              "tp": 1
+            },
+            "strict": {
+              "fn": 16,
+              "fp": 7,
+              "precision": 0.125,
+              "precision_sheet_ci": [
+                0.0,
+                0.3333333333333333
+              ],
+              "recall": 0.058823529411764705,
+              "recall_sheet_ci": [
+                0.0,
+                0.15789473684210525
+              ],
+              "tp": 1
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 27,
+          "canonical_hits_all_returned": 27,
+          "canonical_returned": 27,
+          "clean_false_positive": 1,
+          "clean_scorable": 27,
+          "scorable": 27,
+          "span_hits": 26
+        }
+      },
+      "normalized": {
+        "natural_A": {
+          "note": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "returned": 60,
+          "scorable": 1,
+          "span": {
+            "primary": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            },
+            "strict": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "returned": 70,
+          "scorable": 1,
+          "span": {
+            "primary": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            },
+            "strict": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 1,
+          "canonical_hits_all_returned": 1,
+          "canonical_returned": 27,
+          "clean_false_positive": 0,
+          "clean_scorable": 1,
+          "scorable": 1,
+          "span_hits": 1
+        }
+      },
+      "old_judges": {
+        "J1": {
+          "clean": {
+            "claude_false_positives": 0,
+            "matched": 1,
+            "old_false_positives": 0
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            },
+            "matched": 1,
+            "old": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            },
+            "matched": 1,
+            "old": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 1,
+            "matched": 1,
+            "old_span_hits": 1
+          }
+        },
+        "J2": {
+          "clean": {
+            "claude_false_positives": 0,
+            "matched": 1,
+            "old_false_positives": 0
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            },
+            "matched": 1,
+            "old": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            },
+            "matched": 1,
+            "old": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 1,
+            "matched": 1,
+            "old_span_hits": 1
+          }
+        },
+        "J3": {
+          "clean": {
+            "claude_false_positives": 0,
+            "matched": 1,
+            "old_false_positives": 0
+          },
+          "natural_A": {
+            "claude": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            },
+            "matched": 1,
+            "old": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "natural_all": {
+            "claude": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            },
+            "matched": 1,
+            "old": {
+              "fn": 0,
+              "fp": 0,
+              "note_hits": 0,
+              "note_problem": 0,
+              "precision": null,
+              "recall": null,
+              "tp": 0
+            }
+          },
+          "planted": {
+            "claude_span_hits": 1,
+            "matched": 1,
+            "old_span_hits": 1
+          }
+        }
+      },
+      "old_judges_by_parser": {
+        "extracted": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 1,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 6,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.14285714285714285,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 60,
+              "old": {
+                "fn": 15,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 7,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.125,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 70,
+              "old": {
+                "fn": 17,
+                "fp": 9,
+                "note_hits": 0,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 25,
+              "matched": 26,
+              "old_span_hits": 26
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 1,
+              "matched": 27,
+              "old_false_positives": 4
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 6,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.14285714285714285,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 60,
+              "old": {
+                "fn": 14,
+                "fp": 15,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.0625,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 7,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.125,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 70,
+              "old": {
+                "fn": 16,
+                "fp": 16,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.058823529411764705,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              }
+            },
+            "planted": {
+              "claude_span_hits": 26,
+              "matched": 27,
+              "old_span_hits": 24
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 1,
+              "matched": 26,
+              "old_false_positives": 9
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 14,
+                "fp": 5,
+                "note_hits": 2,
+                "note_problem": 12,
+                "precision": 0.16666666666666666,
+                "recall": 0.06666666666666667,
+                "tp": 1
+              },
+              "matched": 55,
+              "old": {
+                "fn": 15,
+                "fp": 22,
+                "note_hits": 5,
+                "note_problem": 12,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 16,
+                "fp": 6,
+                "note_hits": 2,
+                "note_problem": 13,
+                "precision": 0.14285714285714285,
+                "recall": 0.058823529411764705,
+                "tp": 1
+              },
+              "matched": 65,
+              "old": {
+                "fn": 17,
+                "fp": 24,
+                "note_hits": 5,
+                "note_problem": 13,
+                "precision": 0.0,
+                "recall": 0.0,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 26,
+              "matched": 27,
+              "old_span_hits": 25
+            }
+          }
+        },
+        "normalized": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 0,
+              "matched": 1,
+              "old_false_positives": 0
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 1,
+              "matched": 1,
+              "old_span_hits": 1
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 0,
+              "matched": 1,
+              "old_false_positives": 0
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 1,
+              "matched": 1,
+              "old_span_hits": 1
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 0,
+              "matched": 1,
+              "old_false_positives": 0
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 1,
+              "matched": 1,
+              "old_span_hits": 1
+            }
+          }
+        },
+        "strict": {
+          "J1": {
+            "clean": {
+              "claude_false_positives": 0,
+              "matched": 1,
+              "old_false_positives": 0
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 1,
+              "matched": 1,
+              "old_span_hits": 1
+            }
+          },
+          "J2": {
+            "clean": {
+              "claude_false_positives": 0,
+              "matched": 1,
+              "old_false_positives": 0
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 1,
+              "matched": 1,
+              "old_span_hits": 1
+            }
+          },
+          "J3": {
+            "clean": {
+              "claude_false_positives": 0,
+              "matched": 1,
+              "old_false_positives": 0
+            },
+            "natural_A": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "natural_all": {
+              "claude": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              },
+              "matched": 1,
+              "old": {
+                "fn": 0,
+                "fp": 0,
+                "note_hits": 0,
+                "note_problem": 0,
+                "precision": null,
+                "recall": null,
+                "tp": 0
+              }
+            },
+            "planted": {
+              "claude_span_hits": 1,
+              "matched": 1,
+              "old_span_hits": 1
+            }
+          }
+        }
+      },
+      "strict": {
+        "natural_A": {
+          "note": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "returned": 60,
+          "scorable": 1,
+          "span": {
+            "primary": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            },
+            "strict": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            }
+          }
+        },
+        "natural_all": {
+          "note": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "returned": 70,
+          "scorable": 1,
+          "span": {
+            "primary": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            },
+            "strict": {
+              "fn": 0,
+              "fp": 0,
+              "precision": null,
+              "precision_sheet_ci": null,
+              "recall": null,
+              "recall_sheet_ci": null,
+              "tp": 0
+            }
+          }
+        },
+        "planted": {
+          "canonical_hits": 1,
+          "canonical_hits_all_returned": 1,
+          "canonical_returned": 27,
+          "clean_false_positive": 0,
+          "clean_scorable": 1,
+          "scorable": 1,
+          "span_hits": 1
+        }
+      }
+    }
+  },
+  "parser_statuses": [
+    {
+      "count": 1,
+      "model": "h",
+      "status": "unscorable_quote",
+      "study": "small",
+      "variant": "extracted"
+    },
+    {
+      "count": 96,
+      "model": "h",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "extracted"
+    },
+    {
+      "count": 1,
+      "model": "h",
+      "status": "unscorable_quote",
+      "study": "small",
+      "variant": "normalized"
+    },
+    {
+      "count": 96,
+      "model": "h",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "normalized"
+    },
+    {
+      "count": 1,
+      "model": "h",
+      "status": "invalid_json",
+      "study": "small",
+      "variant": "strict"
+    },
+    {
+      "count": 1,
+      "model": "h",
+      "status": "unscorable_quote",
+      "study": "small",
+      "variant": "strict"
+    },
+    {
+      "count": 95,
+      "model": "h",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "strict"
+    },
+    {
+      "count": 97,
+      "model": "o",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "extracted"
+    },
+    {
+      "count": 97,
+      "model": "o",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "normalized"
+    },
+    {
+      "count": 18,
+      "model": "o",
+      "status": "invalid_json",
+      "study": "small",
+      "variant": "strict"
+    },
+    {
+      "count": 79,
+      "model": "o",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "strict"
+    },
+    {
+      "count": 97,
+      "model": "s",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "extracted"
+    },
+    {
+      "count": 95,
+      "model": "s",
+      "status": "invalid_json",
+      "study": "small",
+      "variant": "normalized"
+    },
+    {
+      "count": 2,
+      "model": "s",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "normalized"
+    },
+    {
+      "count": 95,
+      "model": "s",
+      "status": "invalid_json",
+      "study": "small",
+      "variant": "strict"
+    },
+    {
+      "count": 2,
+      "model": "s",
+      "status": "valid_scorable",
+      "study": "small",
+      "variant": "strict"
+    }
+  ]
+}

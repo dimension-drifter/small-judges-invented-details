@@ -265,4 +265,8 @@ A post hoc rescoring of the planted and instructed details counts a judge as loc
 
 ## Follow-up study
 
-[Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on 335 simulated agent actions, first without and then with the written rules. Without the rules, judges accepted up to 38 of 85 substantively wrong actions. With them, four of five judges accepted at most 3, level with the best code verifier. This is consistent with what happened here, where most of the problems the judges missed were overstatements that no written rule defined.
+[Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on 335 simulated agent actions, first without and then with the written rules. Without the rules, judges accepted up to 38 of 85 substantively wrong actions. With them, four of five judges accepted at most 3, level with the best code verifier. This follow-up addresses explicit task rules. In this study, the judges missed many spans marked by one labeler, but some labels conflict with the written instruction to exclude generic praise.
+
+## December 12 Claude judge follow-up
+
+The [separate Claude follow-up](followups/claude_2026_12/README.md) reuses these notes and labels for three Claude judges. It reports the original strict parser and two parsing sensitivities separately. The follow-up is exploratory and does not change the original labels or results.

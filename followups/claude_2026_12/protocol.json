@@ -1,0 +1,54 @@
+{
+  "author_settings": {
+    "effort": "medium",
+    "initial_max_tokens": 4096,
+    "retry_and_schema_max_tokens": 12000
+  },
+  "batch_prices_usd_per_million_input_output": {
+    "h": [
+      0.05,
+      0.25
+    ],
+    "o": [
+      2.0,
+      10.0
+    ],
+    "s": [
+      1.0,
+      5.0
+    ]
+  },
+  "cost_usd_all_calls": 12.6910516,
+  "cost_usd_all_calls_scope": "Combined 3,521 batch requests across both studies and verifier authoring.",
+  "data_sha256": {
+    "data/judge_inputs.jsonl.gz": "63d7ba548bdbd6fdc93a7c3b74daa6709f9e7a56951b1f2d543d335775d748fe",
+    "data/judge_results.jsonl.gz": "52321befa1f2584ecab422432d6d88341c45f3b39176107a86338f5a4b69b390"
+  },
+  "judge_cost_usd_by_model": {
+    "h": 0.013778750000000001,
+    "o": 0.3086999999999999,
+    "s": 0.17233999999999997
+  },
+  "judge_settings": {
+    "effort": "medium",
+    "max_tokens": 4096,
+    "sampling_parameters": "omitted",
+    "service_tier": "batch"
+  },
+  "model_ids": {
+    "h": "claude-haiku-5-5",
+    "o": "claude-opus-5-5",
+    "s": "claude-sonnet-5-5"
+  },
+  "parser": {
+    "extracted": "one unambiguous top-level JSON object; added after examining the pilot",
+    "normalized": "remove one complete outer code fence",
+    "strict": "original parser"
+  },
+  "pre_registration": "Claude follow-up and schema intervention are exploratory, not the original preregistered test.",
+  "run_date": "2026-12-12",
+  "source_revisions": {
+    "missing": "e9a3f4f9a32bbf99f02303043e2e9f080ffb01c9",
+    "small": "58ffb574fa7388660c23967e4a0cb451421ca610"
+  }
+}
