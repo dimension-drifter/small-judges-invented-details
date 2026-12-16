@@ -1,14 +1,15 @@
-"""README figures for study 1, drawn only from released result files.
+"""README figures for study 1.
 
 Run: .venv\\Scripts\\python.exe -m addendum.figures
-Writes addendum/figures/study1_overview.png from results/q2_span.csv and results/planted_recall.csv,
-and addendum/figures/string_localization.png from addendum/tier0/tier0.json.
+Writes addendum/figures/study1_overview.png for all six judges, and
+addendum/figures/string_localization.png for the original three judges only.
 """
 
 from __future__ import annotations
 
 import csv
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -19,6 +20,8 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "addendum" / "figures"
+sys.path.insert(0, str(ROOT / "followups" / "claude_2026_12"))
+from comparison import fraction, rate_percent, rows  # noqa: E402
 
 INK = "#191919"
 INK_2 = "#666666"
@@ -59,52 +62,55 @@ def _header(fig, title: str, subtitle: str, note: str) -> None:
     fig.text(0.02, 0.025, note, fontsize=8.5, color=INK_2, va="bottom")
 
 
+def _tick(row) -> str:
+    if row.responses_returned is None:
+        return f"{row.name}\n{row.natural_scorable}/{row.natural_returned} natural notes"
+    return f"{row.name}\n{row.responses_scorable}/{row.responses_returned} responses"
+
+
+def _gap(count) -> str:
+    if count.denominator == 0:
+        return "0/0, no spans scored"
+    return f"{fraction(count)}, one note"
+
+
 def overview() -> Path:
-    natural = {
-        row["judge"]: (int(row["tp"]), int(row["tp_fn"]))
-        for row in _rows(ROOT / "results" / "q2_span.csv")
-        if row["condition"] == "A" and row["scope"] == "problem" and row["rule"] == "primary"
-        and row["exclude_ambiguous"] == "False"
-    }
-    planted = {
-        row["judge"]: (int(row["recall_num"]), int(row["recall_den"]))
-        for row in _rows(ROOT / "results" / "planted_recall.csv")
-        if row["scope"] == "problem" and row["rule"] == "primary"
-    }
-    fig, ax = plt.subplots(figsize=(10, 4.4))
-    fig.subplots_adjust(left=0.27, right=0.95, top=0.70, bottom=0.2)
-    ys = [2, 1, 0]
-    for judge, y in zip(JUDGES, ys):
-        caught_n, total_n = natural[judge]
-        caught_p, total_p = planted[judge]
-        x_n = 100 * caught_n / total_n
-        x_p = 100 * caught_p / total_p
-        ax.plot([x_n, x_p], [y, y], color=RULE, linewidth=2, zorder=1)
-        ax.scatter([x_n], [y], s=100, color=NATURAL, edgecolors="white", linewidths=2, zorder=3)
-        ax.scatter([x_p], [y], s=100, color=PLANTED, edgecolors="white", linewidths=2, zorder=3)
-        ax.text(x_n + 2, y + 0.22, f"{caught_n}/{total_n}", ha="left", va="bottom", fontsize=9.5, color=INK)
-        ax.text(x_p - 2, y + 0.22, f"{caught_p}/{total_p}", ha="right", va="bottom", fontsize=9.5, color=INK)
-    ax.set_yticks(ys, list(JUDGES.values()))
-    ax.tick_params(axis="y", length=0, pad=10)
-    ax.set_xlim(-4, 104)
-    ax.set_ylim(-0.6, 2.7)
-    ax.set_xticks(range(0, 101, 20), [f"{v}%" for v in range(0, 101, 20)])
-    ax.xaxis.grid(True, color=GRID, linewidth=1)
-    ax.set_axisbelow(True)
-    ax.set_xlabel("Labeled spans the judge matched (span level, primary rule)")
-    handles = [
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=NATURAL,
-                   label="Natural spans (15, human-labeled)"),
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=PLANTED,
-                   label="Planted invented detail (27 notes)"),
-    ]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.265, 0.83), ncol=2, frameon=False, fontsize=9.5,
-               handletextpad=0.3, columnspacing=1.4)
+    judged = rows("strict")
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 6.8), sharey=True)
+    fig.subplots_adjust(left=0.22, right=0.98, top=0.74, bottom=0.16, wspace=0.16)
+    ys = list(range(len(judged) - 1, -1, -1))
+    panels = (
+        ("Natural labeled spans", "natural_spans", NATURAL),
+        ("Planted spans", "planted_spans", PLANTED),
+        ("Clean-note false positives", "clean_false_positives", "#6b7280"),
+    )
+    for ax, (title, field, color) in zip(axes, panels):
+        ax.set_title(title, fontsize=11, color=INK, pad=8)
+        for row, y in zip(judged, ys):
+            count = getattr(row, field)
+            percent = rate_percent(count)
+            if percent is None:
+                ax.text(50, y, _gap(count), ha="center", va="center", fontsize=8, color="#888888")
+                continue
+            ax.scatter([percent], [y], s=70, color=color, edgecolors="white", linewidths=1.4, zorder=3)
+            ax.text(percent, y + 0.22, fraction(count), ha="center", va="bottom", fontsize=8, color=INK)
+        ax.set_xlim(-4, 108)
+        ax.set_ylim(-0.65, len(judged) - 0.35)
+        ax.set_xticks([0, 50, 100], ["0%", "50%", "100%"])
+        ax.xaxis.grid(True, color=GRID, linewidth=1)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="x", labelsize=8, colors=INK_2)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    axes[0].set_yticks(ys, [_tick(row) for row in judged])
+    axes[0].tick_params(axis="y", length=0, labelsize=8, colors=INK)
+    for ax in axes[1:]:
+        ax.tick_params(axis="y", left=False, labelleft=False)
     _header(
         fig,
-        "Study 1: judges matched more planted spans than labeled natural spans",
-        "One author labeled the notes. Some natural labels conflict with the rule to exclude generic praise.",
-        "Condition A notes. Planted test is exploratory (fewer than 30 pairs). Sources: results/q2_span.csv, results/planted_recall.csv.",
+        "Six judges on the same notes, strict scoring",
+        "A point is drawn only when at least two notes were scored. Sonnet scored 2 of 97 responses.",
+        "One labeler. Some labels conflict with the guide. Claude ran on 2026-12-12 with other settings.",
     )
     path = OUT / "study1_overview.png"
     fig.savefig(path, dpi=200)
@@ -162,7 +168,7 @@ def localization() -> Path:
         fig,
         "Most instructed-detail misses were about quote length, not where the judge looked",
         "Post hoc rescoring of the released judgments. Containing the string is localization, not proof the judge understood the claim.",
-        "Jaccard counts use scorable verdicts only, so a judge can score lower on localization. Source: addendum/tier0/tier0.json.",
+        "Original three judges only. Claude did not run Q4. Jaccard uses scorable verdicts. Source: addendum/tier0/tier0.json.",
     )
     path = OUT / "string_localization.png"
     fig.savefig(path, dpi=200)

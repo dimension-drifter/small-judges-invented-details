@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
+from comparison import MIN_NOTES
 from reproduce import verify
 
 
@@ -37,14 +38,17 @@ def draw():
             values = ((natural["tp"], natural["tp"] + natural["fn"], "#f47230", 8),
                       (planted["span_hits"], planted["scorable"], "#257de0", -15))
             ax.text(-0.02, y, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9)
-            for count, n, color, dy in values:
-                if not n:
-                    ax.text(2, y + 0.17, "No labeled spans scored", fontsize=8, color="#a64a19")
+            gaps = []
+            for (count, n, color, dy), kind in zip(values, ("natural", "planted")):
+                if n < MIN_NOTES:
+                    gaps.append(f"{kind} {count}/{n}, not a rate")
                     continue
                 x = 100 * count / n
                 ax.scatter([x], [y], color=color, s=45, zorder=3)
                 ax.annotate(f"{count}/{n}", (x, y), xytext=(0, dy), textcoords="offset points",
                             ha="center", fontsize=8, color=color)
+            if gaps:
+                ax.text(50, y, "\n".join(gaps), ha="center", va="center", fontsize=7.5, color="#888888")
         ax.set_xlim(-5, 105)
         ax.set_ylim(-0.55, 2.55)
         ax.set_xticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
@@ -54,7 +58,7 @@ def draw():
             ax.spines[side].set_visible(False)
         ax.tick_params(axis="x", labelsize=8)
     fig.text(0.5, 0.17, "Matches (%; denominators shown)", ha="center", fontsize=9)
-    fig.text(0.04, 0.06, "One labeler; some labels conflict with the guide. Single-object extraction was selected after the pilot.",
+    fig.text(0.04, 0.06, "Sonnet's strict parser scored 2 of 97 responses. Single-object extraction was selected after the pilot.",
              fontsize=9, color="#555555")
     target = ROOT / "span_matches.png"
     fig.savefig(target, dpi=180)

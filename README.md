@@ -2,25 +2,35 @@
 
 Measuring LLM grounding oversight and its informativeness cost.
 
-**Follow-up study:** [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on simulated agent actions, first without and then with the written rules. A dated [addendum](addendum/README.md) rescoring this study's planted and instructed details by string localization is also included.
+Six judges scored the same notes. J1, J2, and J3 ran in November 2026. Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 ran on 12 December 2026. The strict parser is the primary result. The [saved Claude responses](followups/claude_2026_12/README.md) reproduce those counts. They are not a separate study.
 
-The [December 12 Claude judge follow-up](followups/claude_2026_12/README.md) reports exploratory results on the same notes and original labels. It does not replace the original analysis.
+**Later study:** [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) compares LLM judges with model-written code verifiers on simulated agent actions, first without and then with the written rules. A dated [addendum](addendum/README.md) rescores this study's planted and instructed details by string localization. That addendum uses the original three judges only.
 
 ## What this is
 
-A small study of one pattern: a model writes a short personal note from a fact sheet, then a check-and-rewrite
-loop tries to remove details the sheet does not support. It compares an unchecked draft, a deterministic critic, and
-the critic plus an LLM judge. It measures three LLM grounding judges against blind human span labels, on natural
-notes, on notes with one planted error, and on notes where writers were told to include an invented detail. The
-repository holds the code, prompts, fictional fact sheets, every model output and call record, the human labels,
-and the analysis.
+A model writes a short personal note from a fact sheet. A check-and-rewrite loop then tries to remove details the sheet does not support. The study compares an unchecked draft, a deterministic critic, and the critic plus judge J1. It scores six grounding judges against blind human span labels, on natural notes and on notes with one planted error. Q1 and Q4 used only the original models. Claude did not run those experiments.
 
-**See [WRITEUP.md](WRITEUP.md) for the setup, results and limits.** The study definition is
+**See [WRITEUP.md](WRITEUP.md) for the setup, results, and limits.** The study definition is
 [docs/SPEC.md](docs/SPEC.md), with a readable summary in [docs/PROTOCOL.md](docs/PROTOCOL.md) (dated 2026-11-15).
-Labeling rules are in [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md), and every results file and column is
+Labeling rules are in [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md), and every original results file is
 described in [results/README.md](results/README.md).
 
-![Dumbbell chart for study 1. Labeled natural spans matched versus planted spans matched: J1 gpt-oss-20b 0 of 15 versus 26 of 26, J2 gpt-oss-120b 1 of 15 versus 24 of 27, J3 gemini-3.5-flash-lite 0 of 15 versus 25 of 27.](addendum/figures/study1_overview.png)
+![Six judges under strict scoring. Natural labeled spans, planted spans, and clean-note false positives. J1 0/15, 26/26, and 4/27. J2 1/15, 24/27, and 4/27. J3 0/15, 25/27, and 9/26. Haiku 1/14, 23/26, and 7/27, with 95/97 responses scored. Sonnet 0/0, 1/1, and 0/1, with 2/97 responses scored. Opus 1/13, 21/23, and 1/21, with 79/97 responses scored.](addendum/figures/study1_overview.png)
+
+The figure draws a point only when at least two notes were scored. Sonnet's strict parser scored 2/97 responses, so its 0/0, 1/1, and 0/1 cells are not rates.
+
+| Judge | Natural spans | Planted spans | Clean false positives | Coverage |
+| --- | --- | --- | --- | --- |
+| J1 gpt-oss-20b | 0/15 | 26/26 | 4/27 | 60/60 natural, 26/27 planted, 27/27 clean |
+| J2 gpt-oss-120b | 1/15 | 24/27 | 4/27 | 60/60 natural, 27/27 planted, 27/27 clean |
+| J3 gemini-3.5-flash-lite | 0/15 | 25/27 | 9/26 | 55/60 natural, 27/27 planted, 26/27 clean |
+| Haiku 5.5 | 1/14 | 23/26 | 7/27 | 59/60 natural, 26/27 planted, 27/27 clean, 95/97 responses |
+| Sonnet 5.5 | 0/0 | 1/1 | 0/1 | 1/60 natural, 1/27 planted, 1/27 clean, 2/97 responses |
+| Opus 5.5 | 1/13 | 21/23 | 1/21 | 47/60 natural, 23/27 planted, 21/27 clean, 79/97 responses |
+
+Span and false-positive fractions use scorable notes only. One person labeled the natural notes, and some labels conflict with the instruction to exclude generic praise. The natural-span denominators are 15 or smaller. The original calls and the Claude calls used different providers, settings, and dates. Claude's clean-note verdicts are the natural-note responses reused, not a second call. These rows do not rank the models in general.
+
+Outer-fence removal scores 96/97 Haiku responses, 2/97 Sonnet responses, and 97/97 Opus responses. Single-object extraction was chosen after the pilot. It scores 96/97, 97/97, and 97/97. Both are sensitivities. The table above stays on the strict parser.
 
 ## Setup
 
@@ -37,11 +47,13 @@ need `.env`; the analysis and the tests do not.
 
 ## Commands
 
-To reproduce the reported numbers, only the analysis command is needed:
+To reproduce the reported numbers, these commands are enough. None of them calls a model.
 
 ```
 python -m study.analysis           # results/*.csv and figures/fig1-fig3 from the released files
-python -m study.extra_figures      # figures/fig4-fig6, drawn from results/*.csv
+python -m study.extra_figures      # figures/fig4-fig6, drawn from results/*.csv. Original judges only.
+python followups/claude_2026_12/reproduce.py
+python -m addendum.figures         # the six-judge figure, plus the original-judge localization figure
 ```
 
 The commands below are the ones that produced the data, in order. They call paid APIs, and they overwrite the
