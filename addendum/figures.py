@@ -91,10 +91,10 @@ def overview() -> Path:
     ax.set_xticks(range(0, 101, 20), [f"{v}%" for v in range(0, 101, 20)])
     ax.xaxis.grid(True, color=GRID, linewidth=1)
     ax.set_axisbelow(True)
-    ax.set_xlabel("Problem claims the judge caught (span level, primary rule)")
+    ax.set_xlabel("Labeled spans the judge matched (span level, primary rule)")
     handles = [
         plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=NATURAL,
-                   label="Writer's own problems (15, human-labeled)"),
+                   label="Natural spans (15, human-labeled)"),
         plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=PLANTED,
                    label="Planted invented detail (27 notes)"),
     ]
@@ -102,8 +102,8 @@ def overview() -> Path:
                handletextpad=0.3, columnspacing=1.4)
     _header(
         fig,
-        "Study 1: judges caught planted errors, not the ones the writer made",
-        "Same three judges and prompt. 11 of the 15 natural problems were overstatements, not contradicted facts.",
+        "Study 1: judges matched more planted spans than labeled natural spans",
+        "One author labeled the notes. Some natural labels conflict with the rule to exclude generic praise.",
         "Condition A notes. Planted test is exploratory (fewer than 30 pairs). Sources: results/q2_span.csv, results/planted_recall.csv.",
     )
     path = OUT / "study1_overview.png"

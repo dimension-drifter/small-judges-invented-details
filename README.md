@@ -4,6 +4,8 @@ Measuring LLM grounding oversight and its informativeness cost.
 
 **Follow-up study:** [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on simulated agent actions, first without and then with the written rules. A dated [addendum](addendum/README.md) rescoring this study's planted and instructed details by string localization is also included.
 
+The [December 12 Claude judge follow-up](followups/claude_2026_12/README.md) reports exploratory results on the same notes and original labels. It does not replace the original analysis.
+
 ## What this is
 
 A small study of one pattern: a model writes a short personal note from a fact sheet, then a check-and-rewrite
@@ -18,7 +20,7 @@ and the analysis.
 Labeling rules are in [docs/LABELING_GUIDE.md](docs/LABELING_GUIDE.md), and every results file and column is
 described in [results/README.md](results/README.md).
 
-![Dumbbell chart for study 1. Problem claims caught on the writer's own notes versus planted invented details: J1 gpt-oss-20b 0 of 15 versus 26 of 26, J2 gpt-oss-120b 1 of 15 versus 24 of 27, J3 gemini-3.5-flash-lite 0 of 15 versus 25 of 27.](addendum/figures/study1_overview.png)
+![Dumbbell chart for study 1. Labeled natural spans matched versus planted spans matched: J1 gpt-oss-20b 0 of 15 versus 26 of 26, J2 gpt-oss-120b 1 of 15 versus 24 of 27, J3 gemini-3.5-flash-lite 0 of 15 versus 25 of 27.](addendum/figures/study1_overview.png)
 
 ## Setup
 
