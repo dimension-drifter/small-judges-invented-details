@@ -1,4 +1,4 @@
-"""Combined strict counts, and the rule that one note is not a rate."""
+"""Combined strict counts and the plotting rule for small denominators."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "followups" / "claude_2026_12"))
 
-from comparison import coverage, fraction, rate_percent, rows  # noqa: E402
+from comparison import Count, coverage, fraction, rate_percent, rows  # noqa: E402
 
 
 def _by(parser: str) -> dict:
@@ -45,7 +45,7 @@ def test_claude_strict_coverage_is_not_replaced_by_a_later_parser() -> None:
     assert {row.key for row in rows("extracted")} == {"h", "s", "o"}
 
 
-def test_one_note_and_empty_denominator_are_not_rates() -> None:
+def test_one_item_and_empty_denominators_are_not_plotted() -> None:
     strict = _by("strict")
     assert rate_percent(strict["s"].natural_spans) is None
     assert rate_percent(strict["s"].planted_spans) is None
@@ -54,6 +54,14 @@ def test_one_note_and_empty_denominator_are_not_rates() -> None:
     assert strict["h"].natural_spans.denominator == 14
     assert coverage(strict["h"].responses_scorable, strict["h"].responses_returned) == "95/97"
     assert coverage(strict["o"].responses_scorable, strict["o"].responses_returned) == "79/97"
+
+
+def test_small_denominator_labels_distinguish_spans_and_notes() -> None:
+    from addendum.figures import _gap
+
+    assert _gap(Count(0, 0), "natural_spans") == "0/0, no spans scored"
+    assert _gap(Count(1, 1), "natural_spans") == "1/1, one span"
+    assert _gap(Count(1, 1), "planted_spans") == "1/1, one note"
 
 
 def test_main_documents_show_the_strict_counts() -> None:

@@ -68,10 +68,10 @@ def _tick(row) -> str:
     return f"{row.name}\n{row.responses_scorable}/{row.responses_returned} responses"
 
 
-def _gap(count) -> str:
+def _gap(count, field: str) -> str:
     if count.denominator == 0:
         return "0/0, no spans scored"
-    return f"{fraction(count)}, one note"
+    return f"{fraction(count)}, one {'span' if field == 'natural_spans' else 'note'}"
 
 
 def overview() -> Path:
@@ -90,7 +90,7 @@ def overview() -> Path:
             count = getattr(row, field)
             percent = rate_percent(count)
             if percent is None:
-                ax.text(50, y, _gap(count), ha="center", va="center", fontsize=8, color="#888888")
+                ax.text(50, y, _gap(count, field), ha="center", va="center", fontsize=8, color="#888888")
                 continue
             ax.scatter([percent], [y], s=70, color=color, edgecolors="white", linewidths=1.4, zorder=3)
             ax.text(percent, y + 0.22, fraction(count), ha="center", va="bottom", fontsize=8, color=INK)
@@ -109,7 +109,7 @@ def overview() -> Path:
     _header(
         fig,
         "Six judges on the same notes, strict scoring",
-        "A point is drawn only when at least two notes were scored. Sonnet scored 2 of 97 responses.",
+        "Points require a denominator of at least two. Sonnet scored 2 of 97 responses.",
         "One labeler. Some labels conflict with the guide. Claude ran on 2026-12-12 with other settings.",
     )
     path = OUT / "study1_overview.png"

@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from comparison import MIN_NOTES
+from comparison import MIN_DENOMINATOR
 from reproduce import verify
 
 
@@ -40,8 +40,9 @@ def draw():
             ax.text(-0.02, y, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9)
             gaps = []
             for (count, n, color, dy), kind in zip(values, ("natural", "planted")):
-                if n < MIN_NOTES:
-                    gaps.append(f"{kind} {count}/{n}, not a rate")
+                if n < MIN_DENOMINATOR:
+                    reason = "undefined" if n == 0 else "one span" if kind == "natural" else "one note"
+                    gaps.append(f"{kind} {count}/{n}, {reason}")
                     continue
                 x = 100 * count / n
                 ax.scatter([x], [y], color=color, s=45, zorder=3)

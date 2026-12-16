@@ -17,7 +17,7 @@ described in [results/README.md](results/README.md).
 
 ![Six judges under strict scoring. Natural labeled spans, planted spans, and clean-note false positives. J1 0/15, 26/26, and 4/27. J2 1/15, 24/27, and 4/27. J3 0/15, 25/27, and 9/26. Haiku 1/14, 23/26, and 7/27, with 95/97 responses scored. Sonnet 0/0, 1/1, and 0/1, with 2/97 responses scored. Opus 1/13, 21/23, and 1/21, with 79/97 responses scored.](addendum/figures/study1_overview.png)
 
-The figure draws a point only when at least two notes were scored. Sonnet's strict parser scored 2/97 responses, so its 0/0, 1/1, and 0/1 cells are not rates.
+The figure draws a point only when the denominator is at least two. Sonnet's strict parser scored 2/97 responses. Its 0/0 is undefined, and its 1/1 and 0/1 each reflect one note.
 
 | Judge | Natural spans | Planted spans | Clean false positives | Coverage |
 | --- | --- | --- | --- | --- |

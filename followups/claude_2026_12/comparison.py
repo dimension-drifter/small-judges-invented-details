@@ -1,7 +1,7 @@
 """Six-judge counts from the released CSVs and the saved Claude responses.
 
 Original judges come from results/*.csv. Claude counts are recomputed from the
-saved responses. A rate needs at least two notes in the denominator.
+saved responses. Plots omit fractions with a denominator below two.
 """
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RESULTS = ROOT / "results"
 
-# One scorable note is not an estimate, and 0/0 is not 0%.
-MIN_NOTES = 2
+# Plotting threshold only; a denominator of two does not imply statistical reliability.
+MIN_DENOMINATOR = 2
 
 
 @dataclass(frozen=True)
@@ -24,8 +24,8 @@ class Count:
     denominator: int
 
     @property
-    def reliable(self) -> bool:
-        return self.denominator >= MIN_NOTES
+    def displayable(self) -> bool:
+        return self.denominator >= MIN_DENOMINATOR
 
 
 @dataclass(frozen=True)
@@ -52,7 +52,7 @@ def fraction(count: Count) -> str:
 
 
 def rate_percent(count: Count) -> float | None:
-    if not count.reliable:
+    if not count.displayable:
         return None
     return 100 * count.numerator / count.denominator
 

@@ -156,7 +156,7 @@ planted name, 2-3 of the 8-11 tokens of the inserted sentence (Jaccard 0.25-0.27
 
 The comparison below uses the strict parser for every judge. For J1, J2, and J3, the stored verdicts are already parsed. For Claude, strict means the original JSON parser, with no fence removal and no extraction from prose. Outer-fence removal and single-object extraction are sensitivities. Single-object extraction was chosen after the pilot.
 
-Natural spans are condition A, primary rule, problem scope. Planted spans are primary-rule hits on the inserted sentence. Clean false positives are scorable clean originals with any problem quote. A fraction uses scorable notes only. A denominator of 0 or 1 is not a rate.
+Natural spans are condition A, primary rule, problem scope. Planted spans are primary-rule hits on the inserted sentence. Clean false positives are scorable clean originals with any problem quote. A fraction uses scorable notes only. A zero denominator is undefined. A one-item result is too small for a meaningful comparison.
 
 | Judge | Natural spans | Planted spans | Clean false positives | Coverage |
 | --- | --- | --- | --- | --- |
@@ -167,9 +167,9 @@ Natural spans are condition A, primary rule, problem scope. Planted spans are pr
 | Sonnet 5.5 | 0/0 | 1/1 | 0/1 | 1/60 natural, 1/27 planted, 1/27 clean, 2/97 responses |
 | Opus 5.5 | 1/13 | 21/23 | 1/21 | 47/60 natural, 23/27 planted, 21/27 clean, 79/97 responses |
 
-Sonnet's strict parser scored 2/97 responses. Its natural cell is 0/0 because the one scorable condition-A note had no labeled problem span. Its planted 1/1 and clean 0/1 are that one note. They are not estimates.
+Sonnet's strict parser scored 2/97 responses. Its natural cell is 0/0 because the one scorable condition-A note had no labeled problem span. Its planted 1/1 and clean 0/1 each come from one scorable response, on different notes. Neither one-note result supports a meaningful comparison.
 
-![Six judges under strict scoring. Points appear only when at least two notes were scored. Sonnet shows 2/97 responses and no rate.](addendum/figures/study1_overview.png)
+![Six judges under strict scoring. Points require a denominator of at least two. Sonnet shows 2/97 responses; its one-note results are shown without points.](addendum/figures/study1_overview.png)
 
 Claude sensitivities, labeled separately from the strict table:
 
@@ -298,7 +298,7 @@ On these 60 sheets the writer mostly stayed with the facts it was given. Conditi
 
 On ordinary notes the judges missed most of what the labeler marked. J1 recall was 0. J2 matched one span. J3's draft recall on condition A was 5/12, with more false alarms. Span precision for J1 and J3 was 0. On the 27 planted sentences, recall was 26/26 for J1, 24/27 for J2, and 25/27 for J3. The five misses quoted the planted name and covered too little of the whole inserted sentence to count. J3's false-positive rate on the clean originals was 9/26, against 4/27 for J1 and J2. In Q4 the self coefficient was -0.045 and the same-developer coefficient was 0.060. Both intervals cross zero.
 
-On the same labels, Haiku matched 1/14 natural spans and 23/26 planted spans, with 7/27 clean false positives and 95/97 strict responses. Opus matched 1/13 and 21/23, with 1/21 clean false positives and 79/97 strict responses. Sonnet's strict parser scored 2/97 responses, so its 0/0, 1/1, and 0/1 cells are not rates. The later parsers are sensitivities. This is not a ranking of the six models.
+On the same labels, Haiku matched 1/14 natural spans and 23/26 planted spans, with 7/27 clean false positives and 95/97 strict responses. Opus matched 1/13 and 21/23, with 1/21 clean false positives and 79/97 strict responses. Sonnet's strict parser scored 2/97 responses. Its 0/0 is undefined; its 1/1 and 0/1 each cover one note. The later parsers are sensitivities. This is not a ranking of the six models.
 
 The result applies to this task, this labeler, and the model versions that answered. It does not measure real email, and it does not measure the product that uses a similar check.
 
