@@ -8,7 +8,7 @@ Recorded batch usage was $0.495 for these 291 calls, using reported tokens and t
 
 The original strict parser remains the primary comparison. Outer-fence removal is a separate sensitivity; single-object extraction was added after inspecting the pilot and is another sensitivity.
 
-![Claude span matches for natural and planted notes, separated by model and parser.](span_matches.png)
+![Six judges' span matches for natural and planted notes. Original published results are repeated unchanged; parser sensitivities apply only to Claude.](span_matches.png)
 
 Coverage across all 97 notes is:
 

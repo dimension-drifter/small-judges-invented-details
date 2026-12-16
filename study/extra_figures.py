@@ -1,4 +1,4 @@
-"""Figures 4-6, drawn from results/*.csv only (nothing is recomputed; no CSV is written)."""
+"""Figures 4-6. Figure 5 includes saved Claude responses; no CSV is written."""
 
 from __future__ import annotations
 
@@ -35,27 +35,16 @@ def fig4() -> None:
     ax.bar(x, e["mean"], 0.5, bottom=u["mean"], label="Exaggerated")
     ax.errorbar(x, p["mean"], yerr=[p["mean"] - p.mean_lo, p.mean_hi - p["mean"]], fmt="none", color="black", capsize=4)
     ax.set(xticks=x, xticklabels=CONDITIONS, xlabel="Condition", ylabel="Mean per note", ylim=(0, 0.55),
-           title="Problem details per note, split into unsupported and exaggerated.")
+           title="Q1 writer conditions: problem details per note.")
     ax.legend(loc="upper center", ncol=2)
     save(fig, "fig4_problem_mix.png", "60 notes per condition. Intervals are 95% cluster bootstrap CIs.\n"
          "Whiskers are the 95% CI for the total, not for the orange segment.")
 
 
 def fig5() -> None:
-    d = pd.read_csv(RESULTS / "q2_draft.csv")
-    d = d[(d.condition == "A") & (d.scope == "problem") & (d.nonscorable == "excluded")].set_index("judge").loc[JUDGES]
-    x = np.arange(len(JUDGES))
-    fig, ax = plt.subplots(figsize=(9, 4.5))
-    for off, col, label in ((-0.2, "tp_fn", "Notes a person marked as having a problem"),
-                            (0.2, "tp_fp", "Notes the judge flagged")):
-        bars = ax.bar(x + off, d[col], 0.4, label=label)
-        for bar, v, n in zip(bars, d[col], d.n_notes):
-            ax.text(bar.get_x() + bar.get_width() / 2, v, f"{v} / {n}", ha="center", va="bottom")
-    ax.set(xticks=x, xticklabels=[f"{j}\n(n = {n})" for j, n in zip(JUDGES, d.n_notes)], xlabel="Judge",
-           ylabel="Notes", ylim=(0, d.n_notes.max()), title="On ordinary notes, J1 and J2 flag few notes. J3 flags more.")
-    ax.legend(loc="upper left")
-    save(fig, "fig5_natural_notes.png",
-         "Condition A. J1 and J2 are out of 60 notes. J3 is out of 55 because 5 verdicts could not be scored.")
+    from study.judge_figures import natural_figure
+
+    natural_figure()
 
 
 def fig6() -> None:
@@ -70,9 +59,9 @@ def fig6() -> None:
                 ax.text(bar.get_x() + bar.get_width() / 2, b + v / 2, str(int(v)), ha="center", va="center")
         bottom += w[col].to_numpy()
     ax.set(xticks=x, xticklabels=WRITERS, xlabel="Writer", ylabel="Notes (120 requested per writer)", ylim=(0, 140),
-           yticks=range(0, 121, 20), title="gpt-6-luna omitted the instructed detail 19 times. The other writers never did.")
+           yticks=range(0, 121, 20), title="Q4 writers: gpt-6-luna omitted the detail 19 times; the other two did not.")
     ax.legend(loc="upper center", ncol=3)
-    save(fig, "fig6_q4_writers.png")
+    save(fig, "fig6_q4_writers.png", "Writer outputs only. Claude was not used as a Q4 writer.")
 
 
 def main() -> None:

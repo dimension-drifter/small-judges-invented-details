@@ -119,57 +119,66 @@ def overview() -> Path:
 
 
 def localization() -> Path:
+    from study.judge_figures import planted_localization_counts
+
     data = json.loads((ROOT / "addendum" / "tier0" / "tier0.json").read_text(encoding="utf-8"))
-    totals: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0, 0, 0])
+    totals: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
     for row in data["rows"]:
-        if row["arm"] == "planted" and row.get("version") != "altered":
+        if row["arm"] != "q4":
             continue
-        entry = totals[(row["arm"], row["judge"])]
+        entry = totals[row["judge"]]
         entry[0] += row["n_localized"]
         entry[1] += row["n_judgments"]
         entry[2] += row.get("jaccard_primary_hits") or 0
         entry[3] += row.get("jaccard_primary_n") or 0
-    order = [("planted", j) for j in JUDGES] + [("q4", j) for j in JUDGES]
-    fig, ax = plt.subplots(figsize=(10, 5.2))
-    fig.subplots_adjust(left=0.32, right=0.95, top=0.74, bottom=0.17)
-    positions = [5.4, 4.4, 3.4, 2.0, 1.0, 0.0]
+    planted = planted_localization_counts()
+    fig, ax = plt.subplots(figsize=(11, 8.6))
+    fig.subplots_adjust(left=0.27, right=0.96, top=0.78, bottom=0.20)
     labels = []
-    for (arm, judge), y in zip(order, positions):
-        local, n_local, hits, n_hits = totals[(arm, judge)]
-        x_l = 100 * local / n_local
-        x_j = 100 * hits / n_hits
-        ax.plot([x_j, x_l], [y, y], color=RULE, linewidth=2, zorder=1)
-        ax.scatter([x_j], [y], s=90, color=JACCARD, edgecolors="white", linewidths=2, zorder=3)
-        ax.scatter([x_l], [y], s=90, color=PLANTED, edgecolors="white", linewidths=2, zorder=3)
-        left_x, right_x = (x_j, x_l) if x_j <= x_l else (x_l, x_j)
-        left_text = f"{hits}/{n_hits}" if x_j <= x_l else f"{local}/{n_local}"
-        right_text = f"{local}/{n_local}" if x_j <= x_l else f"{hits}/{n_hits}"
-        ax.text(left_x - 1.2, y, left_text, ha="right", va="center", fontsize=9.2, color=INK)
-        ax.text(right_x + 1.2, y, right_text, ha="left", va="center", fontsize=9.2, color=INK)
-        arm_name = "Planted" if arm == "planted" else "Instructed (Q4)"
-        labels.append(f"{arm_name}, {JUDGES[judge]}")
+    positions = list(range(11, -1, -1))
+    for (row, local, jaccard), y in zip(planted, positions[:6]):
+        labels.append("Planted, " + row.name)
+        for count, color, dy in ((local, PLANTED, 8), (jaccard, JACCARD, -14)):
+            percent = rate_percent(count)
+            if percent is None:
+                metric = "string" if color == PLANTED else "Jaccard"
+                ax.text(48, y + (0.12 if color == PLANTED else -0.12),
+                        f"{metric} {fraction(count)}, one response" if count.denominator else f"{metric} 0/0, undefined",
+                        ha="center", va="center", fontsize=7.5, color=INK_2)
+                continue
+            ax.scatter([percent], [y], s=48, color=color, edgecolors="white", linewidths=1, zorder=3)
+            ax.annotate(fraction(count), (percent, y), xytext=(0, dy), textcoords="offset points",
+                        ha="center", fontsize=8, color=color)
+    for (row, _, _), y in zip(planted, positions[6:]):
+        labels.append("Q4, " + row.name)
+        if row.group != "original":
+            ax.text(50, y, "Not run", ha="center", va="center", fontsize=8.5, color=INK_2)
+            continue
+        local, n_local, hits, n_hits = totals[row.key]
+        for num, den, color, dy in ((local, n_local, PLANTED, 8), (hits, n_hits, JACCARD, -14)):
+            x = 100 * num / den
+            ax.scatter([x], [y], s=48, color=color, edgecolors="white", linewidths=1, zorder=3)
+            ax.annotate(f"{num}/{den}", (x, y), xytext=(0, dy), textcoords="offset points",
+                        ha="center", fontsize=8, color=color)
     ax.set_yticks(positions, labels)
-    ax.tick_params(axis="y", length=0, pad=10)
-    ax.set_xlim(40, 108)
-    ax.set_xticks(range(40, 101, 10), [f"{v}%" for v in range(40, 101, 10)])
+    ax.set_ylim(-0.65, 11.65)
+    ax.tick_params(axis="y", length=0, pad=10, labelsize=8)
+    ax.set_xlim(-4, 108)
+    ax.set_xticks(range(0, 101, 20), [f"{v}%" for v in range(0, 101, 20)])
     ax.xaxis.grid(True, color=GRID, linewidth=1)
     ax.set_axisbelow(True)
-    ax.axhline(2.7, color=RULE, linewidth=1)
-    ax.set_xlabel("Share of judgments that point to the inserted detail")
+    ax.axhline(5.5, color=RULE, linewidth=1)
+    ax.set_xlabel("Fraction of responses; denominators shown")
     handles = [
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=JACCARD,
-                   label="Published rule: quote overlaps the gold span (Jaccard 0.3)"),
-        plt.Line2D([], [], marker="o", linestyle="", markersize=9, color=PLANTED,
-                   label="Addendum: quote contains the detail's string"),
+        plt.Line2D([], [], marker="o", linestyle="", markersize=8, color=PLANTED,
+                   label="Canonical string localized"),
+        plt.Line2D([], [], marker="o", linestyle="", markersize=8, color=JACCARD,
+                   label="Published Jaccard rule"),
     ]
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.315, 0.865), ncol=1, frameon=False, fontsize=9.5,
-               handletextpad=0.3)
-    _header(
-        fig,
-        "Most instructed-detail misses were about quote length, not where the judge looked",
-        "Post hoc rescoring of the released judgments. Containing the string is localization, not proof the judge understood the claim.",
-        "Original three judges only. Claude did not run Q4. Jaccard uses scorable verdicts. Source: addendum/tier0/tier0.json.",
-    )
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.27, 0.88), ncol=2, frameon=False, fontsize=9)
+    _header(fig, "String localization and span matches: six judges",
+            "Strict parser. Claude did not run Q4. A canonical-string match is not proof of claim detection.",
+            "Planted string matches use parseable responses; Q4 string matches use all attempts. Jaccard uses scorable responses.")
     path = OUT / "string_localization.png"
     fig.savefig(path, dpi=200)
     plt.close(fig)
