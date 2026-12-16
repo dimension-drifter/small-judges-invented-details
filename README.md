@@ -4,7 +4,7 @@ Measuring LLM grounding oversight and its informativeness cost.
 
 Six judges scored the same notes. J1, J2, and J3 ran in November 2026. Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 ran on 12 December 2026. The strict parser is the primary result. The [saved Claude responses](followups/claude_2026_12/README.md) reproduce those counts. They are not a separate study.
 
-**Later study:** [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) compares LLM judges with model-written code verifiers on simulated agent actions, first without and then with the written rules. A dated [addendum](addendum/README.md) rescores this study's planted and instructed details by string localization. That addendum uses the original three judges only.
+**Later study:** [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) compares LLM judges with model-written code verifiers on simulated agent actions, first without and then with the written rules. A dated [addendum](addendum/README.md) rescores planted and instructed details by string localization. Its figure shows six judges on planted notes; Claude did not run Q4.
 
 ## What this is
 
@@ -51,9 +51,9 @@ To reproduce the reported numbers, these commands are enough. None of them calls
 
 ```
 python -m study.analysis           # results/*.csv and figures/fig1-fig3 from the released files
-python -m study.extra_figures      # figures/fig4-fig6, drawn from results/*.csv. Original judges only.
+python -m study.extra_figures      # figures/fig4-fig6; fig5 includes the Claude responses
 python followups/claude_2026_12/reproduce.py
-python -m addendum.figures         # the six-judge figure, plus the original-judge localization figure
+python -m addendum.figures         # six-judge comparison and string-localization figures
 ```
 
 The commands below are the ones that produced the data, in order. They call paid APIs, and they overwrite the

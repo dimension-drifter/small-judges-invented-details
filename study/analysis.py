@@ -267,40 +267,50 @@ def fig1(per_note: pd.DataFrame, q1: pd.DataFrame) -> None:
         ax.set(xticks=range(3), xticklabels=CONDITIONS, xlabel="Condition", title=title)
     axes[0].set_ylabel("Count per note")
     axes[0].legend(loc="upper right")
-    fig.suptitle(f"Per-note specifics by condition (n = {per_note.sheet_id.nunique()} sheets; gray lines = one sheet)")
+    fig.suptitle(f"Original Q1 writer conditions (n = {per_note.sheet_id.nunique()} sheets; gray lines = one sheet)")
     fig.tight_layout()
     fig.savefig(FIGURES / "fig1_informativeness.png", dpi=150)
     plt.close(fig)
 
 
 def fig2(recall: pd.DataFrame, fp: pd.DataFrame, n_pairs: int) -> None:
-    r = recall[(recall.scope == "problem") & (recall.rule == "primary")].set_index("judge").loc[list(JUDGES)]
-    f = fp[fp.scope == "problem"].set_index("judge").loc[list(JUDGES)]
-    x = np.arange(len(JUDGES))
-    fig, ax = plt.subplots(figsize=(6.5, 4.2))
-    for off, df, col, label in ((-0.2, r, "recall", "Recall on planted span"), (0.2, f, "fp_rate", "False-positive rate on clean originals")):
-        ax.bar(x + off, df[col], 0.4, yerr=[df[col] - df[f"{col}_lo"], df[f"{col}_hi"] - df[col]], capsize=4, label=label)
-    ax.set(xticks=x, xticklabels=[f"{j}\n(n = {r.loc[j, 'n_notes']} / {f.loc[j, 'n_notes']})" for j in JUDGES],
-           xlabel="Judge (n = scorable altered / scorable original notes)", ylabel="Rate", ylim=(0, 1.3),
-           yticks=np.linspace(0, 1, 6), title=f"Planted test, primary rule, problem flags ({n_pairs} pairs, exploratory)")
-    ax.legend(loc="upper center", ncol=2, fontsize=8)
-    fig.tight_layout()
-    fig.savefig(FIGURES / "fig2_planted.png", dpi=150)
-    plt.close(fig)
+    # Verify the supplied historical counts before combining them with the saved Claude results.
+    from study.judge_figures import planted_figure
+    from comparison import rows
+
+    r = recall[(recall.scope == "problem") & (recall.rule == "primary")].set_index("judge")
+    f = fp[fp.scope == "problem"].set_index("judge")
+    for judge in (row for row in rows("strict") if row.group == "original"):
+        got = (int(r.loc[judge.key, "recall_num"]), int(r.loc[judge.key, "recall_den"]),
+               int(f.loc[judge.key, "fp_rate_num"]), int(f.loc[judge.key, "fp_rate_den"]), n_pairs)
+        expected = (judge.planted_spans.numerator, judge.planted_spans.denominator,
+                    judge.clean_false_positives.numerator, judge.clean_false_positives.denominator,
+                    judge.planted_returned)
+        if got != expected:
+            raise ValueError(f"Planted figure inputs differ from the saved comparison for {judge.key}")
+    planted_figure()
 
 
 def fig3(cells: pd.DataFrame) -> None:
     c = cells[(cells.scope == "problem") & (cells.rule == "primary")].set_index(["writer", "judge"])
-    grid = np.array([[c.loc[(w, j), "recall"] for j in JUDGES] for w in WRITERS])
-    fig, ax = plt.subplots(figsize=(6.5, 4.8))
-    im = ax.imshow(grid, vmin=0, vmax=1, cmap="viridis")
-    for i, w in enumerate(WRITERS):
-        for k, j in enumerate(JUDGES):
-            row = c.loc[(w, j)]
+    labels = [*JUDGES, "Haiku", "Sonnet", "Opus"]
+    grid = np.full((len(WRITERS), len(labels)), np.nan)
+    for i, writer in enumerate(WRITERS):
+        for k, judge in enumerate(JUDGES):
+            grid[i, k] = c.loc[(writer, judge), "recall"]
+    fig, ax = plt.subplots(figsize=(9.5, 4.8))
+    colors = plt.get_cmap("viridis").with_extremes(bad="#e5e7eb")
+    im = ax.imshow(np.ma.masked_invalid(grid), vmin=0, vmax=1, cmap=colors)
+    for i, writer in enumerate(WRITERS):
+        for k, judge in enumerate(JUDGES):
+            row = c.loc[(writer, judge)]
             ax.text(k, i, f"{row.recall:.2f}\n[{row.recall_lo:.2f}, {row.recall_hi:.2f}]\nn = {row.n_notes}",
                     ha="center", va="center", fontsize=8, color="white" if row.recall < 0.6 else "black")
-    ax.set(xticks=range(3), xticklabels=JUDGES, yticks=range(3), yticklabels=WRITERS, xlabel="Judge", ylabel="Writer",
-           title="Q4 recall on instructed span (primary rule, problem flags, 95% CI)")
+        for k in range(len(JUDGES), len(labels)):
+            ax.text(k, i, "Not run", ha="center", va="center", fontsize=9, color="#555555")
+    ax.set(xticks=range(len(labels)), xticklabels=labels, yticks=range(len(WRITERS)),
+           yticklabels=WRITERS, xlabel="Judge", ylabel="Writer",
+           title="Q4 recall on instructed span (95% CI). Claude judges were not run.")
     fig.colorbar(im, ax=ax, label="Recall")
     fig.tight_layout()
     fig.savefig(FIGURES / "fig3_q4_heatmap.png", dpi=150)

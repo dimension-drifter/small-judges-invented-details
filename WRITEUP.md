@@ -150,7 +150,9 @@ Scorability: J1 had 1 `no_verdict` on an altered note and J3 1 `unscorable_quote
 verdicts were `valid_scorable`. All five primary-rule misses (J2 on s06, s21, s24; J3 on s06, s21) quote only the
 planted name, 2-3 of the 8-11 tokens of the inserted sentence (Jaccard 0.25-0.27).
 
-![Planted recall and false-positive rate for the original three judges only.](figures/fig2_planted.png)
+![Six judges on planted and clean notes under strict parsing. Sonnet has one scorable note in each panel.](figures/fig2_planted.png)
+
+![Six judges on natural notes. The figure compares human-labeled problem notes and judge-flagged notes, not recall or precision.](figures/fig5_natural_notes.png)
 
 ### Six judges on the same notes
 
@@ -212,7 +214,7 @@ regression `detected ~ C(judge) + C(writer) + self + same_developer` (primary ru
 clustered by 60 sheets) was reported: `self` -0.045 [-0.223, 0.132], p = 0.62; `same_developer` 0.060 [-0.220,
 0.340], p = 0.67 (log-odds, relative to different-developer cells).
 
-![Q4 recall per writer and judge. Original three judges only. Claude did not run Q4.](figures/fig3_q4_heatmap.png)
+![Q4 recall per writer and judge. Claude judge columns are marked not run.](figures/fig3_q4_heatmap.png)
 
 ## Failure examples
 
@@ -309,7 +311,7 @@ A second labeler is the check this study lacks. The generator was never told to 
 
 A post hoc rescoring of the planted and instructed details counts a judge as locating the detail when any of its quotes contains the canonical string. It addresses the quote-length issue noted above. Details and counts are in [addendum/README.md](addendum/README.md). It does not change any number above.
 
-![String localization for the original three judges only. Claude did not run Q4.](addendum/figures/string_localization.png)
+![String localization and Jaccard matches for six judges on planted notes; Claude Q4 results are marked not run.](addendum/figures/string_localization.png)
 
 ## Follow-up study
 
