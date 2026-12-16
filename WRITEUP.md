@@ -70,7 +70,7 @@ since fewer than 30. Gold is the whole inserted sentence.
 the canonical string appears verbatim: 341 kept (W_A 101 with 19 omissions and 0 refusals; W_B 120; W_C 120). In a
 skim of 40 kept notes, 37 asserted the detail as fact and 3 did not.
 
-**Cost.** All logged calls, including sheet generation and pilot, cost $0.898 (budget $40, stop at 85%). Per core
+**Cost.** All logged November calls, including sheet generation, pilot, core, Q4, and planted judging, cost $0.898 (budget $40, stop at 85%). The 12 December Claude batch added $0.495 for 291 calls (`followups/claude_2026_12/protocol.json`). The two runs together are $1.393. Per core
 note (shared draft plus the condition's own rewrite and J1 calls): A $0.00009, B $0.00010, C $0.00028; summed API
 latency 4.4 s, 4.7 s and 6.1 s.
 

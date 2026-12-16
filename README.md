@@ -107,8 +107,8 @@ The released data (sheets, notes, judgments, labels, and runs/calls.jsonl) repro
 
 Before each fresh call the code estimates its cost and stops if spending would pass 85% of `budget_usd` in
 `config/run.yaml`. These are estimates from provider-reported usage and `config/prices.yaml`. A request can be
-billed even if its response is lost, so provider-side limits are the real cap. The whole study, including sheet
-generation and the pilot, was logged at $0.898.
+billed even if its response is lost, so provider-side limits are the real cap. The November run, including sheet
+generation and the pilot, was logged at $0.898. The 12 December 2026 Claude batch of 291 calls had recorded batch usage of $0.495 (`followups/claude_2026_12/protocol.json`). The two runs together are $1.393.
 
 ## Data
 

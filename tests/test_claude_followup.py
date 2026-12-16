@@ -13,6 +13,8 @@ def test_saved_followup_reproduces_offline() -> None:
                             capture_output=True, text=True, timeout=60, check=False)
     assert result.returncode == 0, result.stderr
     assert "291 saved responses" in result.stdout
+    assert "strict" in result.stdout
+    assert "single-object" in result.stdout
 
 
 def test_parser_rejects_ambiguous_json_without_changing_strict_input() -> None:

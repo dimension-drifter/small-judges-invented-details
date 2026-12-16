@@ -166,8 +166,11 @@ def verify():
 if __name__ == "__main__":
     values = verify()
     print("Verified 291 saved responses against all three parsing tiers.")
+    tiers = (("strict", "strict, primary"), ("extracted", "single-object sensitivity"))
     for model in MODELS:
-        block = values[model]["extracted"]
-        span = block["natural_A"]["span"]["primary"]
-        planted = block["planted"]
-        print(f"{model}: natural-A matched {span['tp']}/{span['tp'] + span['fn']}; planted matched {planted['span_hits']}/{planted['scorable']}")
+        for tier, label in tiers:
+            block = values[model][tier]
+            span = block["natural_A"]["span"]["primary"]
+            planted = block["planted"]
+            print(f"{model} ({label}): natural-A matched {span['tp']}/{span['tp'] + span['fn']}; "
+                  f"planted matched {planted['span_hits']}/{planted['scorable']}")

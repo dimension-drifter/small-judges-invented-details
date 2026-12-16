@@ -275,8 +275,7 @@ def fig1(per_note: pd.DataFrame, q1: pd.DataFrame) -> None:
 
 def fig2(recall: pd.DataFrame, fp: pd.DataFrame, n_pairs: int) -> None:
     # Verify the supplied historical counts before combining them with the saved Claude results.
-    from study.judge_figures import planted_figure
-    from comparison import rows
+    from study.judge_figures import planted_figure, rows
 
     r = recall[(recall.scope == "problem") & (recall.rule == "primary")].set_index("judge")
     f = fp[fp.scope == "problem"].set_index("judge")
