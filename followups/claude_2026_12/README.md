@@ -1,8 +1,8 @@
-# Claude judge follow-up
+# Saved Claude responses
 
-On December 12, 2026, Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 each judged the 70 unique natural notes and 27 altered planted notes from this study. The clean original for each planted note was already among the 70 natural notes, so its response was reused. The run used 291 batch requests and the original judge prompt. Original human labels and prior judge answers were not sent to Claude.
+The six-judge results are in [the write-up](../../WRITEUP.md) and the [README](../../README.md). This folder is the reproduction packet for the 12 December 2026 batch. It is not a separate study.
 
-The figures in the main README and write-up show the original study. The Claude follow-up results appear in the tables below.
+Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 each judged the 70 unique natural notes and 27 altered planted notes. The clean original for each planted note was already among the 70 natural notes, so its response was reused. The run used 291 batch requests and the original judge prompt. Original human labels and prior judge answers were not sent to Claude.
 
 Recorded batch usage was $0.495 for these 291 calls, using reported tokens and the recorded batch prices.
 

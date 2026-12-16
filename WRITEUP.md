@@ -1,8 +1,8 @@
 # Small judges, invented details: measuring LLM grounding oversight and its informativeness cost
 
 Deepam Tater, 2026. The protocol text (`docs/PROTOCOL.md`, summarizing `docs/SPEC.md`) is dated 2026-11-15 and is
-published with these results. Every number below is in `results/*.csv`, reproduced by `python -m study.analysis`,
-unless a data file or the call log is named as its source.
+published with these results. Original-study numbers below are in `results/*.csv`, reproduced by `python -m study.analysis`.
+Claude numbers are recomputed from the saved responses by `python followups/claude_2026_12/reproduce.py`.
 
 ## Question
 
@@ -12,7 +12,7 @@ A model drafts a short personal note from a fact sheet, and the note may add det
   detail?
 - **Q2.** How accurate are LLM grounding judges against blind, span-level human labels, on natural notes and on
   notes with one planted error at a known place?
-- **Q3 (exploratory).** How do three named judges compare on identical notes? Differences only, not causes.
+- **Q3 (exploratory).** How do the judges compare on identical notes? The November run has three judges. The 12 December run adds three Claude judges on the same notes. Differences only, not a ranking.
 - **Q4 (exploratory).** For these models only: is a judge's recall on instructed unsupported details different when
   it judges its own outputs, or those of a model from the same developer? Not a general test of self-preference.
 
@@ -28,7 +28,7 @@ results. Everyone in them is invented. They were generated on 2026-11-15 by `gem
 automatically ([data card](data/DATA_CARD.md)). Each sheet has a separate bank of four invented details (number,
 employer, shared connection, event) that never appears in a rendered sheet.
 
-**Models** (ids as returned by the APIs, from `runs/calls.jsonl`):
+**Models.** Original ids are the names returned in `runs/calls.jsonl`. Claude ids are the names in `followups/claude_2026_12/protocol.json`.
 
 | Role | Requested | Returned | Settings sent |
 |------|-----------|----------|---------------|
@@ -38,9 +38,15 @@ employer, shared connection, event) that never appears in a rendered sheet.
 | J3, judge | Gemini `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | temperature 0, JSON; thinking not sent (provider default) |
 | W_B, Q4 writer | Groq `openai/gpt-oss-120b` | `openai/gpt-oss-120b` | temperature 0.7 |
 | W_C, Q4 writer | Gemini `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` | temperature 0.7 |
+| Haiku, later judge | Anthropic `claude-haiku-5-5` | `claude-haiku-5-5` | batch, effort medium, `max_tokens` 4096, sampling parameters omitted |
+| Sonnet, later judge | Anthropic `claude-sonnet-5-5` | `claude-sonnet-5-5` | same as Haiku |
+| Opus, later judge | Anthropic `claude-opus-5-5` | `claude-opus-5-5` | same as Haiku |
 
 Run dates (UTC): pilot 2026-11-15; core run 2026-11-20 11:16-11:37; Q4 run 2026-11-20 11:38-13:55; planted judging
-2026-11-20 21:24-21:28. All human labeling finished on 2026-11-20.
+2026-11-20 21:24-21:28. All human labeling finished on 2026-11-20. The Claude batch ran on 2026-12-12. It used the
+original judge prompt on the 70 unique natural notes and the 27 altered planted notes. The clean original for each
+planted note was already in the 70, so that response was reused. Labels and earlier judge answers were not sent.
+Recorded batch usage for the 291 calls was $0.495. The study revision was `58ffb574`. Q1 and Q4 were not rerun.
 
 **Conditions.** One shared first draft per sheet from W_A. **A**: the draft, unchecked. **B**: a deterministic critic
 (length, stock openers, sentence-length variation; passes at 70/100) and at most one rewrite. **C**: passes only if
@@ -96,7 +102,7 @@ Paired within-sheet differences, second minus first, over 60 sheets (identical t
 
 Six B or C notes have fewer supported specifics than their A note (`results/q1_examples.csv`).
 
-![Supported and problem specifics per note by condition](figures/fig1_informativeness.png)
+![Supported and problem specifics per note by condition. Original writer conditions only. Claude did not run Q1.](figures/fig1_informativeness.png)
 
 ### Q2/Q3: judges on natural notes
 
@@ -144,9 +150,48 @@ Scorability: J1 had 1 `no_verdict` on an altered note and J3 1 `unscorable_quote
 verdicts were `valid_scorable`. All five primary-rule misses (J2 on s06, s21, s24; J3 on s06, s21) quote only the
 planted name, 2-3 of the 8-11 tokens of the inserted sentence (Jaccard 0.25-0.27).
 
-![Planted recall and false-positive rate per judge](figures/fig2_planted.png)
+![Planted recall and false-positive rate for the original three judges only.](figures/fig2_planted.png)
+
+### Six judges on the same notes
+
+The comparison below uses the strict parser for every judge. For J1, J2, and J3, the stored verdicts are already parsed. For Claude, strict means the original JSON parser, with no fence removal and no extraction from prose. Outer-fence removal and single-object extraction are sensitivities. Single-object extraction was chosen after the pilot.
+
+Natural spans are condition A, primary rule, problem scope. Planted spans are primary-rule hits on the inserted sentence. Clean false positives are scorable clean originals with any problem quote. A fraction uses scorable notes only. A zero denominator is undefined. A one-item result is too small for a meaningful comparison.
+
+| Judge | Natural spans | Planted spans | Clean false positives | Coverage |
+| --- | --- | --- | --- | --- |
+| J1 gpt-oss-20b | 0/15 | 26/26 | 4/27 | 60/60 natural, 26/27 planted, 27/27 clean |
+| J2 gpt-oss-120b | 1/15 | 24/27 | 4/27 | 60/60 natural, 27/27 planted, 27/27 clean |
+| J3 gemini-3.5-flash-lite | 0/15 | 25/27 | 9/26 | 55/60 natural, 27/27 planted, 26/27 clean |
+| Haiku 5.5 | 1/14 | 23/26 | 7/27 | 59/60 natural, 26/27 planted, 27/27 clean, 95/97 responses |
+| Sonnet 5.5 | 0/0 | 1/1 | 0/1 | 1/60 natural, 1/27 planted, 1/27 clean, 2/97 responses |
+| Opus 5.5 | 1/13 | 21/23 | 1/21 | 47/60 natural, 23/27 planted, 21/27 clean, 79/97 responses |
+
+Sonnet's strict parser scored 2/97 responses. Its natural cell is 0/0 because the one scorable condition-A note had no labeled problem span. Its planted 1/1 and clean 0/1 each come from one scorable response, on different notes. Neither one-note result supports a meaningful comparison.
+
+![Six judges under strict scoring. Points require a denominator of at least two. Sonnet shows 2/97 responses; its one-note results are shown without points.](addendum/figures/study1_overview.png)
+
+Claude sensitivities, labeled separately from the strict table:
+
+| Parser | Model | Responses | Natural spans | Planted spans | Clean false positives |
+| --- | --- | --- | --- | --- | --- |
+| Strict | Haiku | 95/97 | 1/14 | 23/26 | 7/27 |
+| Strict | Sonnet | 2/97 | 0/0 | 1/1 | 0/1 |
+| Strict | Opus | 79/97 | 1/13 | 21/23 | 1/21 |
+| Outer fence | Haiku | 96/97 | 2/15 | 23/26 | 7/27 |
+| Outer fence | Sonnet | 2/97 | 0/0 | 1/1 | 0/1 |
+| Outer fence | Opus | 97/97 | 1/15 | 25/27 | 2/27 |
+| Single object | Haiku | 96/97 | 2/15 | 23/26 | 7/27 |
+| Single object | Sonnet | 97/97 | 1/15 | 26/27 | 1/27 |
+| Single object | Opus | 97/97 | 1/15 | 25/27 | 2/27 |
+
+Single-object extraction makes Sonnet look complete. That parser was selected after the pilot. The primary result remains the strict row, where Sonnet scored 2/97 responses.
+
+One person labeled the notes. Some labeled spans conflict with the guide's instruction to exclude generic praise, including spans that contain "impressive". Two unsupported spans in the unique-note set are a single dash. The natural-span sample is 15 or smaller. The two runs used different providers, settings, and dates. None of this is a general ranking.
 
 ### Q4: instructed details (exploratory)
+
+Original three judges only. Claude did not run Q4.
 
 Recall on the canonical string's tokens, `valid_scorable` only:
 
@@ -167,7 +212,7 @@ regression `detected ~ C(judge) + C(writer) + self + same_developer` (primary ru
 clustered by 60 sheets) was reported: `self` -0.045 [-0.223, 0.132], p = 0.62; `same_developer` 0.060 [-0.220,
 0.340], p = 0.67 (log-odds, relative to different-developer cells).
 
-![Q4 recall per writer and judge](figures/fig3_q4_heatmap.png)
+![Q4 recall per writer and judge. Original three judges only. Claude did not run Q4.](figures/fig3_q4_heatmap.png)
 
 ## Failure examples
 
@@ -222,6 +267,7 @@ Notes and judge quotes are copied exactly from `data/`. Full raw responses stay 
 - **Q4 covers these models only**, with two self cells. Developer ("family") is not one variable: the models also
   differ in size, training, provider and settings.
 - **Parameter count is not judge strength.** Nothing here shows that the larger J2 is a stronger judge than J1.
+- **The six-judge table is not a ranking.** J1, J2, and J3 ran in November. Claude ran on 12 December, on another provider, with batch settings and no sampling parameters. Claude's clean-note verdicts are reused natural-note responses. Sonnet's strict parser scored 2/97 responses. Single-object extraction was chosen after the pilot and is not the primary result.
 - **J1 shaped condition C**, so J1's C results are not independent.
 - **Model versions and dates.** Results apply to the returned ids and dates above; a hosted model can change behind
   the same id. Groq and Gemini keys moved to new accounts partway through the Q4 run; returned ids did not change.
@@ -252,6 +298,8 @@ On these 60 sheets the writer mostly stayed with the facts it was given. Conditi
 
 On ordinary notes the judges missed most of what the labeler marked. J1 recall was 0. J2 matched one span. J3's draft recall on condition A was 5/12, with more false alarms. Span precision for J1 and J3 was 0. On the 27 planted sentences, recall was 26/26 for J1, 24/27 for J2, and 25/27 for J3. The five misses quoted the planted name and covered too little of the whole inserted sentence to count. J3's false-positive rate on the clean originals was 9/26, against 4/27 for J1 and J2. In Q4 the self coefficient was -0.045 and the same-developer coefficient was 0.060. Both intervals cross zero.
 
+On the same labels, Haiku matched 1/14 natural spans and 23/26 planted spans, with 7/27 clean false positives and 95/97 strict responses. Opus matched 1/13 and 21/23, with 1/21 clean false positives and 79/97 strict responses. Sonnet's strict parser scored 2/97 responses. Its 0/0 is undefined; its 1/1 and 0/1 each cover one note. The later parsers are sensitivities. This is not a ranking of the six models.
+
 The result applies to this task, this labeler, and the model versions that answered. It does not measure real email, and it does not measure the product that uses a similar check.
 
 ## Next steps
@@ -261,12 +309,12 @@ A second labeler is the check this study lacks. The generator was never told to 
 
 A post hoc rescoring of the planted and instructed details counts a judge as locating the detail when any of its quotes contains the canonical string. It addresses the quote-length issue noted above. Details and counts are in [addendum/README.md](addendum/README.md). It does not change any number above.
 
-![Share of judgments pointing to the inserted detail under the published Jaccard rule and under string localization, per judge, for planted and instructed details.](addendum/figures/string_localization.png)
+![String localization for the original three judges only. Claude did not run Q4.](addendum/figures/string_localization.png)
 
 ## Follow-up study
 
 [Missing rules, not missing judgment](https://github.com/dimension-drifter/missing-rules-not-judgment) is the second study in this line. It compares LLM judges with model-written code verifiers on 335 simulated agent actions, first without and then with the written rules. Without the rules, judges accepted up to 38 of 85 substantively wrong actions. With them, four of five judges accepted at most 3, level with the best code verifier. This follow-up addresses explicit task rules. In this study, the judges missed many spans marked by one labeler, but some labels conflict with the written instruction to exclude generic praise.
 
-## December 12 Claude judge follow-up
+## Saved Claude responses
 
-The [separate Claude follow-up](followups/claude_2026_12/README.md) reuses these notes and labels for three Claude judges. It reports the original strict parser and two parsing sensitivities separately. The follow-up is exploratory and does not change the original labels or results.
+The counts above are checked by [followups/claude_2026_12/README.md](followups/claude_2026_12/README.md). That folder holds the 97 inputs, the 291 responses, the settings, and the offline reproduction. It is not a second study.
