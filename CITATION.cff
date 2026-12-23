@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the code or data from this study, please cite this repository."
+type: software
+title: "Small judges, invented details: measuring LLM grounding oversight and its informativeness cost"
+authors:
+  - family-names: Tater
+    given-names: Deepam
+abstract: "Experiments on whether language model judges detect unsupported details in personal notes and how revision affects useful detail."
+repository-code: "https://github.com/dimension-drifter/small-judges-invented-details"
+url: "https://github.com/dimension-drifter/small-judges-invented-details/blob/main/WRITEUP.md"
+license: MIT
